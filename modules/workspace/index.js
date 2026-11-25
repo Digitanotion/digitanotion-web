@@ -6,7 +6,6 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import {
-  FiMapPin,
   FiClock,
   FiWifi,
   FiCoffee,
@@ -204,12 +203,6 @@ export default function WorkspacePage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FaBuilding className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Digitanotion Workspace • Awka, Anambra
-              </span>
-            </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
               Your Premium
@@ -463,12 +456,6 @@ export default function WorkspacePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FiMapPin className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Find Us
-                </span>
-              </div>
 
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
                 Conveniently Located in Awka

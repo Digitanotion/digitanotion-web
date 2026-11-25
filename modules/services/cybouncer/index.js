@@ -33,7 +33,6 @@ import {
   FaDesktop,
   FaCloud,
   FaLock,
-  FaCertificate,
 } from "react-icons/fa";
 
 const serviceTiers = [
@@ -305,12 +304,6 @@ export default function CyBouncer() {
               </motion.div>
             )}
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FiShield className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Managed Security Services
-              </span>
-            </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Your Digital
@@ -504,12 +497,6 @@ export default function CyBouncer() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FaCertificate className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Trust Badge
-                </span>
-              </div>
 
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 Protected by CyBouncer Badge

@@ -11,7 +11,6 @@ import {
   FiAward,
   FiCalendar,
   FiBook,
-  FiTarget,
   FiZap,
   FiHeart,
   FiMessageSquare,
@@ -20,7 +19,6 @@ import {
   FiPlay,
   FiCamera,
   FiUpload,
-  FiStar,
   FiCheckCircle,
   FiArrowUpRight,
   FiMenu,
@@ -245,12 +243,6 @@ export default function CySAPAfrica() {
             </motion.div>
 
             {/* Tagline */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-8">
-              <FiStar className="text-orange-600" size={16} />
-              <span className="text-sm font-semibold text-orange-700">
-                #1 Cybersecurity Awareness Project in Africa
-              </span>
-            </div>
 
             {/* Main Heading */}
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
@@ -347,12 +339,6 @@ export default function CySAPAfrica() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FiTarget className="text-orange-600" size={16} />
-              <span className="text-sm font-semibold text-orange-700">
-                Our Three Pillars
-              </span>
-            </div>
             <h2 className="text-4xl font-bold text-gray-900 mb-6">
               Building Africa's Digital Resilience
             </h2>

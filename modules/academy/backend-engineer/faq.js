@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiChevronDown } from "react-icons/fi";
-import { TbBrandLaravel } from "react-icons/tb";
 
 const faqs = [
   {
@@ -60,12 +59,6 @@ export default function FAQ() {
     <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-            <TbBrandLaravel className="text-orange-600" size={20} />
-            <span className="text-sm font-semibold text-orange-700">
-              Got Questions? We've Got Answers
-            </span>
-          </div>
 
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
             Frequently Asked Questions

@@ -9,9 +9,7 @@ import {
   FiMapPin,
   FiClock,
   FiMessageSquare,
-  FiHelpCircle,
   FiUsers,
-  FiGlobe,
   FiArrowRight,
   FiCheckCircle,
   FiAlertCircle,
@@ -24,7 +22,6 @@ import {
   FaInstagram,
   FaFacebookF,
   FaHeadset,
-  FaHandshake,
   FaGraduationCap,
 } from "react-icons/fa";
 
@@ -234,12 +231,6 @@ export default function ContactPage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FaHandshake className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                We're Here to Help
-              </span>
-            </div>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
               Get in Touch,
@@ -364,12 +355,6 @@ export default function ContactPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FaHeadset className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Real-Time Support
-                </span>
-              </div>
 
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 Immediate Assistance Channels
@@ -510,12 +495,6 @@ export default function ContactPage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FiGlobe className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Join Our Community
-              </span>
-            </div>
 
             <h2 className="text-4xl font-bold text-gray-900 mb-6">
               Connect on Social Media
@@ -569,12 +548,6 @@ export default function ContactPage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FiHelpCircle className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Common Questions
-              </span>
-            </div>
 
             <h2 className="text-4xl font-bold text-gray-900 mb-6">
               Frequently Asked Questions

@@ -168,12 +168,6 @@ export default function AboutDigitanotion() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FaBuilding className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Digitanotion Limited • Since 2019
-              </span>
-            </div>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
               Building Digital and People
@@ -229,12 +223,6 @@ export default function AboutDigitanotion() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FiTarget className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Who We Are
-                </span>
-              </div>
 
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 Leading Cybersecurity & Tech Innovation Center
@@ -425,12 +413,6 @@ export default function AboutDigitanotion() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FaChartLine className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Company History
-                </span>
-              </div>
 
               <h3 className="text-3xl font-bold text-gray-900 mb-6">
                 Our Journey Since 2019
@@ -472,12 +454,6 @@ export default function AboutDigitanotion() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FaLightbulb className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                The Problem We're Fixing
-              </span>
-            </div>
 
             <h2 className="text-4xl font-bold text-gray-900 mb-6">
               Challenges in Africa's Tech Ecosystem
@@ -595,12 +571,6 @@ export default function AboutDigitanotion() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FaRocket className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Our Mission
-                </span>
-              </div>
 
               <h3 className="text-3xl font-bold text-gray-900 mb-6">
                 What Drives Us Daily

@@ -324,12 +324,6 @@ export default function ServicesPrograms() {
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FiLayers className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Services & Programs
-              </span>
-            </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Complete Digital
@@ -577,12 +571,6 @@ export default function ServicesPrograms() {
             variants={fadeInUp}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FaHandshake className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                The Digitanotion Difference
-              </span>
-            </div>
 
             <h2 className="text-4xl font-bold text-gray-900 mb-6">
               Why Our Clients Choose Us
@@ -630,12 +618,6 @@ export default function ServicesPrograms() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FiTarget className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Our Integrated Model
-                </span>
-              </div>
 
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 Building Complete Digital Resilience

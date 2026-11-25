@@ -28,7 +28,6 @@ import {
   FiPackage,
 } from "react-icons/fi";
 import {
-  FaSchool,
   FaGraduationCap,
   FaChalkboardTeacher,
   FaRobot,
@@ -37,7 +36,6 @@ import {
   FaCertificate,
   FaTrophy,
   FaHandshake,
-  FaLightbulb,
   FaWhatsapp,
   FaMicroscope,
   FaDesktop,
@@ -388,12 +386,6 @@ export default function DILS() {
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FaSchool className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Digitanotion Innovation Lab for Schools
-              </span>
-            </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Choose Your Innovation Path
@@ -965,12 +957,6 @@ export default function DILS() {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FaLightbulb className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Customize Your Innovation Journey
-              </span>
-            </div>
 
             <h2 className="text-4xl font-bold text-gray-900 mb-6">
               Build Future-Ready Students

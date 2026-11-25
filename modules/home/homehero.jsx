@@ -280,19 +280,6 @@ export default function DigitanotionHeroFB() {
               itemScope
               itemType="https://schema.org/Service"
             >
-              {/* Badge with SEO Microdata */}
-              <motion.div
-                variants={itemVariant}
-                className="inline-flex items-center mt-4 gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 mb-8"
-                itemProp="brand"
-                itemScope
-                itemType="https://schema.org/Brand"
-              >
-                <div className="w-2 h-2  rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 animate-pulse" />
-                <span className="text-sm font-semibold text-white">
-                  <span itemProp="name">Trusted by 50+ Businesses</span>
-                </span>
-              </motion.div>
 
               {/* Main Heading with SEO Keywords */}
               <motion.h1

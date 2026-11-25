@@ -138,12 +138,6 @@ export default function CommunityInitiatives() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-            <FaHandshake className="text-orange-600" size={18} />
-            <span className="text-sm font-semibold text-orange-700">
-              Community First • Non-Profit Initiatives
-            </span>
-          </div>
           
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
             Building Africa's Digital Future,<br />

@@ -290,12 +290,6 @@ export default function CustomAppDevelopment() {
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-              <FiCode className="text-orange-600" size={18} />
-              <span className="text-sm font-semibold text-orange-700">
-                Secured Application Development
-              </span>
-            </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Custom App Development
@@ -626,12 +620,6 @@ export default function CustomAppDevelopment() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FiGlobe className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Serving Anambra & Beyond
-                </span>
-              </div>
 
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 Local Expertise, Global Standards

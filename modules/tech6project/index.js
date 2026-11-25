@@ -283,12 +283,6 @@ export default function Tech6ProjectPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FaLightbulb className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  The Bridge Between Theory & Practice
-                </span>
-              </div>
 
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 One Project at a Time
@@ -544,12 +538,6 @@ export default function Tech6ProjectPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FiMapPin className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Hybrid Learning Model
-                </span>
-              </div>
 
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 Best of Both Worlds

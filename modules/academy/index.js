@@ -34,7 +34,6 @@ import {
   FaChartLine,
   FaNetworkWired,
   FaPalette,
-  FaGraduationCap,
   FaDesktop,
   FaServer,
   FaChartBar,
@@ -840,12 +839,6 @@ export default function AcademyPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-100 to-red-100 mb-6">
-                <FaGraduationCap className="text-orange-600" size={18} />
-                <span className="text-sm font-semibold text-orange-700">
-                  Digitanotion Academy
-                </span>
-              </div>
 
               <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
                 Building People
@@ -1283,12 +1276,6 @@ export default function AcademyPage() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 mb-6">
-              <FaGraduationCap className="text-orange-400" size={18} />
-              <span className="text-sm font-semibold text-orange-300">
-                Life at the Academy
-              </span>
-            </div>
             <h2 className="text-4xl font-bold text-white mb-4">
               Inside our classrooms, in Awka
             </h2>
