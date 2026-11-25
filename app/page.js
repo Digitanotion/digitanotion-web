@@ -2,6 +2,7 @@ import Careers from "@/modules/home/career";
 import HomeHero from "../modules/home/homehero";
 import ServicesSection from "@/modules/home/services";
 import ProductsSection from "@/modules/home/products";
+import { productsJsonLd } from "@/modules/home/products-data";
 import AwardsSection from "@/modules/home/awards";
 import Cysap from "@/modules/home/cysap";
 
@@ -100,10 +101,14 @@ export const metadata = {
     "award-winning tech company Anambra",
 
     // PRODUCTS
+    "Edgrid school website",
+    "Edgrid free school website Africa",
+    "online result checking for schools Nigeria",
+    "school fees payment software Nigeria",
     "Moonlight livestream app",
     "Moonlight app Nigeria",
     "Gaijinmall Japan marketplace",
-    "QrKloud QR code platform",
+    "QrKloud QR code app",
     "apps built by Digitanotion",
   ],
 
@@ -373,50 +378,7 @@ const homepageSchema = {
         },
       ],
     },
-    {
-      "@type": "ItemList",
-      name: "Products by Digitanotion",
-      description:
-        "Software products designed and built in-house by Digitanotion Limited",
-      url: "https://digitanotion.com.ng",
-      itemListElement: [
-        {
-          "@type": "SoftwareApplication",
-          position: 1,
-          name: "Moonlight Livestream App",
-          applicationCategory: "MobileApplication",
-          operatingSystem: "Android",
-          description:
-            "Livestream and social entertainment app with global clubs, gifting, and instant withdrawals. Over 100,000 downloads on Google Play.",
-          url: "https://play.google.com/store/apps/details?id=com.app.moonlightstream",
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "5.0",
-            ratingCount: "154",
-          },
-          creator: { "@id": "https://digitanotion.com.ng#organization" },
-        },
-        {
-          "@type": "SoftwareApplication",
-          position: 2,
-          name: "Gaijinmall",
-          applicationCategory: "WebApplication",
-          description:
-            "Classifieds and marketplace platform for buying and selling goods and services in Japan.",
-          url: "https://gaijinmall.com",
-          creator: { "@id": "https://digitanotion.com.ng#organization" },
-        },
-        {
-          "@type": "SoftwareApplication",
-          position: 3,
-          name: "QrKloud",
-          applicationCategory: "BusinessApplication",
-          description:
-            "Intelligent, programmable QR code platform for businesses, developers, and financial institutions — currently in alpha testing.",
-          creator: { "@id": "https://digitanotion.com.ng#organization" },
-        },
-      ],
-    },
+    productsJsonLd,
     {
       "@type": "ItemList",
       name: "Digitanotion Community Initiatives",
@@ -526,7 +488,7 @@ const homepageSchema = {
           name: "What products has Digitanotion built?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Digitanotion has built and launched Moonlight, a livestream and social entertainment app on the Google Play Store with over 100,000 downloads and a 5-star rating; Gaijinmall, a live classifieds and marketplace platform for Japan at gaijinmall.com; and QrKloud, an intelligent QR code platform for businesses and financial institutions, currently in alpha testing.",
+            text: "Digitanotion's own product is Edgrid (edgrid.net), a platform that gives African schools a free website in under ten minutes, plus online results and report cards, school fees, admissions and attendance. For clients, Digitanotion has built QrKloud, a smart QR code app now on Google Play; Moonlight, a livestream app with over 100,000 downloads and a 5-star rating on Google Play; and Gaijinmall, a live online marketplace in Japan.",
           },
         },
       ],

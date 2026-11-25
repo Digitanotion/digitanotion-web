@@ -1,301 +1,235 @@
 "use client";
-import { FiClock, FiStar, FiExternalLink, FiPlus } from "react-icons/fi";
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { FiArrowUpRight, FiCheck } from "react-icons/fi";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import Image from "next/image";
+import { clientProducts, edgrid } from "./products-data";
 
-const products = [
-  {
-    name: "Moonlight",
-    tagline: "Livestream App",
-    description:
-      "A livestream and social entertainment app — watch shows, chat, join global clubs, and earn from gifts. Live on the Google Play Store with over 100,000 downloads and a 5.0-star rating.",
-    logo: "/images/products/moonlight-logo.webp",
-    color: "from-fuchsia-600 to-pink-500",
-    badge: "100K+ Downloads",
-    rating: "5.0",
-    ratingCount: 154,
-    cta: "Get it on Google Play",
-    link: "https://play.google.com/store/apps/details?id=com.app.moonlightstream",
-    status: "live",
-    category: "MobileApplication",
-  },
-  {
-    name: "Gaijinmall",
-    tagline: "Marketplace",
-    description:
-      "A classifieds and marketplace platform serving the community in Japan — buy or sell goods and services with ease, from vehicles and property to jobs and services.",
-    logo: "/images/products/gaijinmall-logo.webp",
-    color: "from-blue-600 to-red-500",
-    badge: "Live in Japan",
-    cta: "Visit gaijinmall.com",
-    link: "https://gaijinmall.com",
-    status: "live",
-    category: "WebApplication",
-  },
-  {
-    name: "QrKloud",
-    tagline: "Intelligent QR Platform",
-    description:
-      "A programmable QR code platform for businesses, developers, and financial institutions — dynamic QR codes, anti-counterfeit product verification, event and file QR codes, and analytics.",
-    logo: "/images/products/qrkloud-logo.webp",
-    color: "from-cyan-600 to-blue-500",
-    badge: "Alpha · Coming Soon",
-    cta: null,
-    link: null,
-    status: "alpha",
-    category: "BusinessApplication",
-  },
-];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
+    transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" },
+  }),
 };
+
+/** Edgrid preview that tilts gently toward the pointer. */
+function TiltPreview() {
+  const reduce = useReducedMotion();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [6, -6]), {
+    stiffness: 150,
+    damping: 18,
+  });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-8, 8]), {
+    stiffness: 150,
+    damping: 18,
+  });
+
+  function onMove(e) {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - r.left) / r.width - 0.5);
+    y.set((e.clientY - r.top) / r.height - 0.5);
+  }
+
+  function onLeave() {
+    x.set(0);
+    y.set(0);
+  }
+
+  return (
+    <div
+      className="relative [perspective:1200px]"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      <motion.div
+        style={reduce ? undefined : { rotateX, rotateY }}
+        className="relative aspect-[17/16] w-full max-w-md mx-auto"
+      >
+        <Image
+          src={edgrid.preview}
+          alt="An Edgrid school website shown on a laptop and a phone"
+          fill
+          sizes="(max-width: 1024px) 90vw, 440px"
+          className="object-contain [mask-image:radial-gradient(ellipse_72%_70%_at_50%_50%,#000_62%,transparent_100%)]"
+        />
+      </motion.div>
+    </div>
+  );
+}
 
 export default function ProductsSection() {
   return (
     <section
-      className="relative w-full bg-background pb-24 overflow-hidden px-4 lg:px-16"
-      role="region"
-      aria-label="Products built by Digitanotion — Moonlight, Gaijinmall, and QrKloud"
+      id="products"
+      className="relative w-full bg-background pb-24 px-4 lg:px-16"
+      aria-labelledby="products-heading"
     >
-      {/* SEO: Structured data for our shipped products */}
-      <div style={{ display: "none" }}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ItemList",
-              "name": "Products by Digitanotion",
-              "itemListElement": [
-                {
-                  "@type": "SoftwareApplication",
-                  "position": 1,
-                  "name": "Moonlight Livestream App",
-                  "applicationCategory": "MobileApplication",
-                  "operatingSystem": "Android",
-                  "description":
-                    "Livestream and social entertainment app with global clubs, gifting, and instant withdrawals.",
-                  "url": "https://play.google.com/store/apps/details?id=com.app.moonlightstream",
-                  "aggregateRating": {
-                    "@type": "AggregateRating",
-                    "ratingValue": "5.0",
-                    "ratingCount": "154",
-                  },
-                  "creator": { "@type": "Organization", "name": "Digitanotion Limited" },
-                },
-                {
-                  "@type": "SoftwareApplication",
-                  "position": 2,
-                  "name": "Gaijinmall",
-                  "applicationCategory": "WebApplication",
-                  "description":
-                    "Classifieds and marketplace platform for buying and selling goods and services in Japan.",
-                  "url": "https://gaijinmall.com",
-                  "creator": { "@type": "Organization", "name": "Digitanotion Limited" },
-                },
-                {
-                  "@type": "SoftwareApplication",
-                  "position": 3,
-                  "name": "QrKloud",
-                  "applicationCategory": "BusinessApplication",
-                  "description":
-                    "Intelligent, programmable QR code platform for businesses, developers, and financial institutions — currently in alpha testing.",
-                  "creator": { "@type": "Organization", "name": "Digitanotion Limited" },
-                },
-              ],
-            }),
-          }}
-        />
-      </div>
-
-      <div className="mx-auto relative z-10">
-        <motion.div
-          className="max-w-3xl mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <motion.p
-            className="text-sm font-semibold text-primary mb-4 tracking-widest uppercase"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-          >
-            Our Products
-          </motion.p>
-
-          <h2 className="text-4xl md:text-5xl font-bold leading-tight text-balance mb-6 text-foreground">
-            Beyond services — products we've built and shipped
-          </h2>
-
-          <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We don't just build for clients — we build our own. From a
-            livestream app with six-figure downloads to a marketplace live
-            in Japan and a QR platform in the works, here's what Digitanotion
-            has shipped.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-          variants={containerVariants}
+      <div className="mx-auto max-w-7xl">
+        {/* Heading */}
+        <motion.header
+          className="max-w-2xl mb-12"
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: "-80px" }}
         >
-          {products.map((product, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              className="group relative"
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.3 }}
-              itemScope
-              itemType="https://schema.org/SoftwareApplication"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-card/40 to-card/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur" />
-
-              <div className="relative h-full flex flex-col bg-card border border-border/50 rounded-2xl p-8 backdrop-blur-sm hover:border-primary/30 transition-all duration-500">
-                <div className="flex items-start justify-between mb-6">
-                  <motion.div
-                    className="w-16 h-16 rounded-xl overflow-hidden shadow-lg glow-effect bg-white"
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Image
-                      src={product.logo}
-                      alt={`${product.name} logo`}
-                      width={64}
-                      height={64}
-                      sizes="64px"
-                      className="w-full h-full object-cover"
-                    />
-                  </motion.div>
-
-                  <span
-                    className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                      product.status === "live"
-                        ? "bg-emerald-500/10 text-emerald-600"
-                        : "bg-amber-500/10 text-amber-600"
-                    }`}
-                  >
-                    {product.badge}
-                  </span>
-                </div>
-
-                <div className="space-y-3 flex-1">
-                  <div>
-                    <h3
-                      className="text-2xl font-bold text-foreground"
-                      itemProp="name"
-                    >
-                      {product.name}
-                    </h3>
-                    <p className="text-sm font-medium text-primary tracking-wide">
-                      {product.tagline}
-                    </p>
-                  </div>
-
-                  {product.rating && (
-                    <div className="flex items-center gap-1.5 text-sm text-amber-500 font-semibold">
-                      <FiStar className="fill-current" />
-                      {product.rating}
-                      <span className="text-muted-foreground font-normal">
-                        ({product.ratingCount} reviews)
-                      </span>
-                    </div>
-                  )}
-
-                  <p
-                    className="text-muted-foreground leading-relaxed"
-                    itemProp="description"
-                  >
-                    {product.description}
-                  </p>
-                </div>
-
-                <meta itemProp="applicationCategory" content={product.category} />
-
-                <motion.div
-                  className={`mt-6 h-1 w-0 group-hover:w-full bg-gradient-to-r ${product.color} rounded-full transition-all duration-500`}
-                  initial={{ width: 0 }}
-                  whileHover={{ width: "100%" }}
-                />
-
-                <div className="mt-6">
-                  {product.link ? (
-                    <Link
-                      href={product.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
-                      aria-label={`${product.cta} — ${product.name}`}
-                    >
-                      {product.cta}
-                      <FiExternalLink />
-                    </Link>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 text-muted-foreground font-semibold">
-                      <FiClock />
-                      In private alpha testing
-                    </span>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-
-          <motion.div
-            variants={itemVariants}
-            className="group relative"
-            whileHover={{ y: -8 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="relative h-full flex flex-col items-center justify-center text-center bg-card/40 border border-dashed border-border rounded-2xl p-8 hover:border-primary/40 transition-all duration-500 min-h-[280px]">
-              <div className="w-16 h-16 rounded-xl bg-muted flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
-                <FiPlus className="text-3xl" aria-hidden="true" />
-              </div>
-              <h3 className="text-xl font-bold text-foreground mb-2">
-                And More
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                We're always building. More products from Digitanotion are on
-                the way.
-              </p>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        {/* SEO: Hidden content for search engines */}
-        <div className="sr-only" aria-hidden="false">
-          <h3>Software products built by Digitanotion Limited</h3>
-          <p>
-            Digitanotion Limited has built and launched Moonlight, a
-            livestream and social entertainment app on the Google Play Store
-            with over 100,000 downloads and a 5-star rating; Gaijinmall, a
-            live classifieds and marketplace platform serving Japan at
-            gaijinmall.com; and QrKloud, an intelligent QR code platform for
-            businesses and financial institutions, currently in alpha
-            testing. More products are in active development.
+          <p className="text-sm font-semibold text-primary mb-3 tracking-widest uppercase">
+            Our Products
           </p>
-        </div>
+          <h2
+            id="products-heading"
+            className="text-4xl md:text-5xl font-bold leading-tight text-balance mb-4 text-foreground"
+          >
+            Software we&apos;ve built and shipped
+          </h2>
+          <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
+            Our own platform for African schools, plus apps we&apos;ve built for
+            clients that people use every day in Nigeria, Japan and beyond.
+          </p>
+        </motion.header>
+
+        {/* Featured: Edgrid, our own product */}
+        <motion.article
+          className="group relative overflow-hidden rounded-3xl bg-[#0f3324] text-white"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          itemScope
+          itemType="https://schema.org/SoftwareApplication"
+        >
+          {/* soft glow + grid backdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[#c8f169]/15 blur-3xl transition-opacity duration-700 group-hover:opacity-80"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]"
+          />
+
+          <div className="relative grid lg:grid-cols-2 gap-10 items-center p-8 md:p-12">
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <Image
+                  src={edgrid.logo}
+                  alt="Edgrid logo"
+                  width={48}
+                  height={48}
+                  className="rounded-xl"
+                  itemProp="image"
+                />
+                <span className="text-xs font-semibold uppercase tracking-widest rounded-full bg-[#c8f169] text-[#0f3324] px-3 py-1">
+                  Our own product
+                </span>
+              </div>
+
+              <h3 className="text-3xl md:text-4xl font-bold mb-2" itemProp="name">
+                {edgrid.name}
+              </h3>
+              <p className="text-[#c8f169] font-medium mb-4">{edgrid.tagline}</p>
+              <p
+                className="text-white/75 leading-relaxed max-w-lg mb-6"
+                itemProp="description"
+              >
+                {edgrid.summary}
+              </p>
+
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 mb-8">
+                {edgrid.features.map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm text-white/90">
+                    <FiCheck className="shrink-0 text-[#c8f169]" aria-hidden="true" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <meta itemProp="applicationCategory" content="EducationalApplication" />
+              <meta itemProp="operatingSystem" content="Web" />
+
+              <a
+                href={edgrid.url}
+                target="_blank"
+                rel="noopener"
+                itemProp="url"
+                className="inline-flex items-center gap-2 rounded-full bg-[#c8f169] px-6 py-3 font-semibold text-[#0f3324] transition-all hover:gap-3 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8f169]"
+              >
+                Visit edgrid.net
+                <FiArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+
+            <TiltPreview />
+          </div>
+        </motion.article>
+
+        {/* Built for clients */}
+        <h3 className="mt-16 mb-6 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+          Built for our clients
+        </h3>
+
+        <ul className="grid gap-6 md:grid-cols-3">
+          {clientProducts.map((p, i) => (
+            <motion.li
+              key={p.name}
+              custom={i}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+            >
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${p.name}, ${p.kind}: ${p.linkLabel}`}
+                className={`group flex h-full flex-col rounded-2xl border border-border/60 bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${p.accent} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                itemScope
+                itemType="https://schema.org/SoftwareApplication"
+              >
+                <div className="flex items-center gap-4 mb-4">
+                  <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                    <Image
+                      src={p.logo}
+                      alt={`${p.name} logo`}
+                      fill
+                      sizes="48px"
+                      className="object-contain"
+                    />
+                  </span>
+                  <span>
+                    <span className="block text-lg font-bold text-foreground" itemProp="name">
+                      {p.name}
+                    </span>
+                    <span className="block text-sm text-muted-foreground">{p.kind}</span>
+                  </span>
+                  <FiArrowUpRight
+                    aria-hidden="true"
+                    className="ml-auto text-xl text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                  />
+                </div>
+
+                <p className="flex-1 text-sm leading-relaxed text-muted-foreground" itemProp="description">
+                  {p.summary}
+                </p>
+
+                <p className="mt-5 text-xs font-semibold text-emerald-600">{p.meta}</p>
+                <meta itemProp="applicationCategory" content={p.category} />
+                <meta itemProp="operatingSystem" content={p.os} />
+              </a>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );
