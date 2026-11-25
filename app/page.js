@@ -103,6 +103,8 @@ export const metadata = {
     // PRODUCTS
     "Edgrid school website",
     "Edgrid free school website Africa",
+    "school portal in 10 minutes",
+    "school management software Africa",
     "online result checking for schools Nigeria",
     "school fees payment software Nigeria",
     "Moonlight livestream app",
@@ -488,7 +490,7 @@ const homepageSchema = {
           name: "What products has Digitanotion built?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Digitanotion's own product is Edgrid (edgrid.net), a platform that gives African schools a free website in under ten minutes, plus online results and report cards, school fees, admissions and attendance. For clients, Digitanotion has built QrKloud, a smart QR code app now on Google Play; Moonlight, a livestream app with over 100,000 downloads and a 5-star rating on Google Play; and Gaijinmall, a live online marketplace in Japan.",
+            text: "Digitanotion's own product is Edgrid (edgrid.net), which gives African schools a free website and school portal in under 10 minutes, with no web designer or coding. Schools then run the term on it: online results and report cards, school fees paid straight to the school's bank, admissions, attendance, homework, a parent portal and finance reports. For clients, Digitanotion has built QrKloud, a smart QR code app now on Google Play; Moonlight, a livestream app with over 100,000 downloads and a 5-star rating on Google Play; and Gaijinmall, a live online marketplace in Japan.",
           },
         },
       ],

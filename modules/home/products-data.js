@@ -6,16 +6,54 @@ const ORG = { "@id": "https://digitanotion.com.ng#organization" };
 export const edgrid = {
   name: "Edgrid",
   url: "https://edgrid.net",
+  startUrl: "https://edgrid.net/get-started",
   logo: "/images/products/edgrid-logo.webp",
   preview: "/images/products/edgrid-preview.webp",
-  tagline: "Run your whole school online",
+  headline:
+    "A SaaS platform that helps schools build their website and portal and go live in under 10 minutes.",
   summary:
-    "Edgrid gives African schools a free, professional website in under ten minutes, then handles the work that comes every term: results, school fees, admissions and attendance.",
+    "No coding, no drag and drop: just answer a few questions from Edra, Edgrid's assistant, and your website is live and ready to share with parents, free of charge.",
   features: [
-    "Free school website",
-    "Online results & report cards",
-    "School fees, paid online",
-    "Admissions & attendance",
+    {
+      icon: "results",
+      title: "Results & report cards",
+      text: "Parents check results online with a PIN. Report cards in Nigerian, British or French style, with a QR code to verify them.",
+    },
+    {
+      icon: "fees",
+      title: "School fees online",
+      text: "Each family gets a bill and pays online, straight into the school's bank account. Edgrid never holds your money.",
+    },
+    {
+      icon: "admissions",
+      title: "Admissions",
+      text: "Applications, application fees, entrance exams, offers and enrolment, all handled online.",
+    },
+    {
+      icon: "attendance",
+      title: "Daily attendance",
+      text: "Teachers mark the register from their phones, and parents hear the same day if a child is absent or late.",
+    },
+    {
+      icon: "homework",
+      title: "Homework",
+      text: "Set homework and holiday work, let parents hand it in from their phones, then mark it online.",
+    },
+    {
+      icon: "parents",
+      title: "Parent portal",
+      text: "Results, attendance, fee bills, homework, calendar and news in one place, with no passwords to forget.",
+    },
+    {
+      icon: "finance",
+      title: "Finance & reports",
+      text: "Money in, money out and your balance at a glance, with statements ready for your accountant.",
+    },
+    {
+      icon: "discover",
+      title: "Found by parents",
+      text: "A free listing in Edgrid's directory of schools across Africa, pages built for Google, and one-tap WhatsApp chat.",
+    },
   ],
 };
 
@@ -67,7 +105,7 @@ export const productsJsonLd = {
   "@type": "ItemList",
   name: "Software built by Digitanotion",
   description:
-    "Edgrid, Digitanotion's own school management platform for Africa, and products Digitanotion has built for clients.",
+    "Edgrid, Digitanotion's own school website and management platform for Africa, and products Digitanotion has built for clients.",
   itemListElement: [
     {
       "@type": "SoftwareApplication",
@@ -76,10 +114,16 @@ export const productsJsonLd = {
       url: edgrid.url,
       image: `https://digitanotion.com.ng${edgrid.preview}`,
       applicationCategory: "EducationalApplication",
-      operatingSystem: "Web",
+      operatingSystem: "Web, Android, iOS",
       description:
-        "Free school websites, online results and report cards, school fees, admissions and attendance for schools across Africa.",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "NGN" },
+        "Edgrid gives African schools a free website and school portal in under 10 minutes, with online results and report cards, school fees paid straight to the school's bank, admissions, attendance, homework, a parent portal and finance reports.",
+      featureList: edgrid.features.map((f) => `${f.title}: ${f.text}`),
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "NGN",
+        description: "Free to build and publish a school website.",
+      },
       creator: ORG,
       publisher: ORG,
     },
