@@ -1,12 +1,18 @@
-import SocAnalyst1 from "@/modules/academy/soc-analyst-1/index";
-import courseData from "@/modules/academy/soc-analyst-1/data.json";
+import StructuredData from "@/components/StructuredData";
+import data from "@/modules/academy/soc-analyst-1/data.json";
 import { buildCourseMetadata } from "@/modules/academy/shared/build-metadata";
+import { buildCourseStructuredData } from "@/modules/academy/shared/build-structured-data";
+import CoursePage from "@/modules/academy/shared/course-page";
 
-export const metadata = buildCourseMetadata(
-  courseData,
-  "https://www.digitanotion.com.ng/academy/soc-analyst-1"
-);
+const url = "https://www.digitanotion.com.ng/academy/soc-analyst-1";
 
-export default function SocAnalyst1Page() {
-  return <SocAnalyst1 />;
+export const metadata = buildCourseMetadata(data, url);
+
+export default function Page() {
+  return (
+    <>
+      <StructuredData data={buildCourseStructuredData(data, url)} />
+      <CoursePage data={data} />
+    </>
+  );
 }

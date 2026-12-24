@@ -42,7 +42,6 @@ function inferCourseMode(typeLabel = "") {
 export function buildCourseStructuredData(data, canonicalUrl) {
   const { hero, location, pricing, modules, faqs, certificates, beforeYouStart } = data;
 
-  const individualSum = modules.reduce((sum, m) => sum + m.price, 0);
   const allSkills = Array.from(new Set(modules.flatMap((m) => m.skills)));
   const durationWeeksMatch = hero.durationLabel.match(/\d+/);
   const durationIso = durationWeeksMatch ? `P${durationWeeksMatch[0]}W` : undefined;

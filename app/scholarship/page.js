@@ -1,39 +1,11 @@
 import ScholarshipPage from "@/modules/scholarship/index";
 
 export const metadata = {
-  title: "Scholarship Opportunity | Digitanotion Academy × CySap Africa",
+  title: "Tech Scholarship",
   description:
-    "Apply for the Digitanotion Academy scholarship in partnership with CySap Africa and Team Sync. 10 seats per track in Cybersecurity or Data Analysis. No fees required. Deadline: April 13, 2026.",
-  keywords:
-    "scholarship, tech scholarship, cybersecurity, data analysis, Digitanotion Academy, CySap Africa, Anambra tech training, free IT training",
-  openGraph: {
-    title: "Scholarship Opportunity | Digitanotion Academy",
-    description:
-      "Free tech scholarship for aspiring talents in Anambra. Choose Cybersecurity or Data Analysis. Limited seats available!",
-    type: "website",
-    locale: "en_NG",
-    images: [
-      {
-        url: "/icon.png",
-        width: 1200,
-        height: 630,
-        alt: "Digitanotion Academy Scholarship",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Scholarship Opportunity | Digitanotion Academy",
-    description:
-      "Free tech scholarship for aspiring talents in Anambra. Apply now!",
-    images: ["/icon.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+    "The 2026 Digitanotion Academy scholarship has closed. See how to sponsor a student or pay for a course step by step.",
 };
 
-export default function ScholarshipApplicationPage() {
+export default function Page() {
   return <ScholarshipPage />;
 }

@@ -1,14 +1,18 @@
-import ProductDesign from "@/modules/academy/product-design/index";
-import { productDesignMetadata, productDesignStructuredData } from "./metadata";
 import StructuredData from "@/components/StructuredData";
+import data from "@/modules/academy/product-design/data.json";
+import { buildCourseMetadata } from "@/modules/academy/shared/build-metadata";
+import { buildCourseStructuredData } from "@/modules/academy/shared/build-structured-data";
+import CoursePage from "@/modules/academy/shared/course-page";
 
-export const metadata = productDesignMetadata;
+const url = "https://www.digitanotion.com.ng/academy/product-design";
 
-export default function ProductDesignPage() {
+export const metadata = buildCourseMetadata(data, url);
+
+export default function Page() {
   return (
     <>
-      <StructuredData data={productDesignStructuredData} />
-      <ProductDesign />
+      <StructuredData data={buildCourseStructuredData(data, url)} />
+      <CoursePage data={data} />
     </>
   );
 }

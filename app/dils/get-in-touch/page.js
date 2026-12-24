@@ -1,24 +1,21 @@
-import { DILSContactForm } from "@/modules/dils/form";
-import { Toaster } from "sonner";
+import FormPage from "@/modules/forms/FormPage";
 
-export default function () {
+export const metadata = {
+  title: "Bring DILS to Your School",
+  description: "Contact Digitanotion about running Innovation Labs in your school.",
+};
+
+export default function DILSContactPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background via-background to-background">
-      <Toaster position="top-right" richColors />
-      <section className="flex items-center justify-center py-20 px-4">
-        <div className="w-full max-w-2xl">
-          <div className="mb-12 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-balance text-primary">
-              Start Your School's Innovation Journey
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Bring Digitanotion Innovation Lab for Schools (DILS) to Your
-              Institution
-            </p>
-          </div>
-          <DILSContactForm />
-        </div>
-      </section>
-    </main>
+    <FormPage
+      kind="school"
+      title="Bring Innovation Labs to your school."
+      intro="Tell us about your school and what you'd like your students to learn."
+      steps={[
+        "We talk through your timetable and your students' level.",
+        "You choose a plan and the days that suit you.",
+        "Our trainers come to your school and teach.",
+      ]}
+    />
   );
 }

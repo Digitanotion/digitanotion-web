@@ -1,7 +1,9 @@
 // Single source for the homepage Products section and its structured data.
 // Edgrid is Digitanotion's own product; the rest were built for clients.
 
-const ORG = { "@id": "https://digitanotion.com.ng#organization" };
+import { ORG_ID, SITE_URL } from "./site";
+
+const ORG = { "@id": ORG_ID };
 
 export const edgrid = {
   name: "Edgrid",
@@ -15,42 +17,34 @@ export const edgrid = {
     "No coding, no drag and drop: just answer a few questions from Edra, Edgrid's assistant, and your website is live and ready to share with parents, free of charge.",
   features: [
     {
-      icon: "results",
       title: "Results & report cards",
       text: "Parents check results online with a PIN. Report cards in Nigerian, British or French style, with a QR code to verify them.",
     },
     {
-      icon: "fees",
       title: "School fees online",
       text: "Each family gets a bill and pays online, straight into the school's bank account. Edgrid never holds your money.",
     },
     {
-      icon: "admissions",
       title: "Admissions",
       text: "Applications, application fees, entrance exams, offers and enrolment, all handled online.",
     },
     {
-      icon: "attendance",
       title: "Daily attendance",
       text: "Teachers mark the register from their phones, and parents hear the same day if a child is absent or late.",
     },
     {
-      icon: "homework",
       title: "Homework",
       text: "Set homework and holiday work, let parents hand it in from their phones, then mark it online.",
     },
     {
-      icon: "parents",
       title: "Parent portal",
       text: "Results, attendance, fee bills, homework, calendar and news in one place, with no passwords to forget.",
     },
     {
-      icon: "finance",
       title: "Finance & reports",
       text: "Money in, money out and your balance at a glance, with statements ready for your accountant.",
     },
     {
-      icon: "discover",
       title: "Found by parents",
       text: "A free listing in Edgrid's directory of schools across Africa, pages built for Google, and one-tap WhatsApp chat.",
     },
@@ -66,8 +60,6 @@ export const clientProducts = [
     meta: "New on Google Play",
     logo: "/images/products/qrkloud-logo.webp",
     url: "https://play.google.com/store/apps/details?id=io.qrkloud.app",
-    linkLabel: "Get it on Google Play",
-    accent: "hover:border-sky-500/50",
     category: "BusinessApplication",
     os: "Android",
   },
@@ -79,11 +71,20 @@ export const clientProducts = [
     meta: "100K+ downloads · ★ 5.0",
     logo: "/images/products/moonlight-logo.webp",
     url: "https://play.google.com/store/apps/details?id=com.app.moonlightstream",
-    linkLabel: "Get it on Google Play",
-    accent: "hover:border-fuchsia-500/50",
     category: "MobileApplication",
     os: "Android",
-    rating: { value: "5.0", count: "154" },
+  },
+  {
+    name: "Eagle",
+    kind: "Social app",
+    summary:
+      "Post, chat, call, go live and join communities, and support creators with gifts they can cash out.",
+    meta: "1K+ downloads on Google Play",
+    logo: "/images/products/eagle-logo.webp",
+    url: "https://play.google.com/store/apps/details?id=com.eagle.social",
+    site: "https://eaglelegacyservices.com",
+    category: "SocialNetworkingApplication",
+    os: "Android",
   },
   {
     name: "Gaijinmall",
@@ -93,8 +94,6 @@ export const clientProducts = [
     meta: "Live in Japan",
     logo: "/images/products/gaijinmall-logo.webp",
     url: "https://gaijinmall.com",
-    linkLabel: "Visit gaijinmall.com",
-    accent: "hover:border-blue-500/50",
     category: "WebApplication",
     os: "Web",
   },
@@ -112,7 +111,7 @@ export const productsJsonLd = {
       position: 1,
       name: edgrid.name,
       url: edgrid.url,
-      image: `https://digitanotion.com.ng${edgrid.preview}`,
+      image: `${SITE_URL}${edgrid.preview}`,
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web, Android, iOS",
       description:
@@ -135,14 +134,8 @@ export const productsJsonLd = {
       applicationCategory: p.category,
       operatingSystem: p.os,
       description: p.summary,
+      ...(p.site && { sameAs: p.site }),
       creator: ORG,
-      ...(p.rating && {
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: p.rating.value,
-          ratingCount: p.rating.count,
-        },
-      }),
     })),
   ],
 };

@@ -1,188 +1,115 @@
-import { FiMapPin } from "react-icons/fi";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import Image from "next/image";
 import Link from "next/link";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
+import { PORTAL_URL, companyLinks, contact, legalLinks, pillars, socials } from "./site";
 
-const academyItems = [
-  { href: "/academy/computing-essentials", label: "Computing Essentials" },
-  { href: "/academy/dils", label: "Innovation Lab for Schools" },
-  { href: "/academy/academy", label: "Digitanotion Tech Academy" },
-];
-
-const exploreCategories = [
-  { href: "/services/software-development", label: "App Development" },
-  { href: "/services/cysapafrica", label: "CySAP Africa" },
-  { href: "/services/tech6project", label: "Tech6Project" },
-  { href: "/services/cybouncer", label: "Cybouncer" },
-];
+const icons = {
+  Facebook: FaFacebookF,
+  Instagram: FaInstagram,
+  X: FaXTwitter,
+  LinkedIn: FaLinkedinIn,
+  YouTube: FaYoutube,
+};
+const link =
+  "transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 export default function Footer() {
+  const groups = [
+    ...pillars,
+    {
+      id: "company",
+      name: "Company",
+      links: [...companyLinks, { label: "Student login", href: `${PORTAL_URL}/login` }],
+    },
+  ];
+
   return (
-    <footer className="w-full bg-gradient-to-br from-orange-50 via-white to-red-50 text-gray-800 py-12 px-4 sm:px-6 lg:px-8 border-t border-orange-200">
-      <div className="max-w-7xl mx-auto">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
-          
-          {/* Address Section */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="p-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg shadow-md">
-                <FiMapPin className="text-white text-lg" />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900">Our Location</h3>
-            </div>
-            <p className="text-sm leading-relaxed text-gray-700">
-              Suite 6, Mgbajiaka Area, Digitanotion Limited
+    <footer className="bg-ink text-white/70">
+      <div className="mx-auto max-w-7xl px-5 py-16 lg:px-10 lg:py-20">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Image
+              src="/images/digitanotion_logo_1.png"
+              alt="Digitanotion"
+              width={500}
+              height={200}
+              sizes="220px"
+              className="-my-5 -ml-1 h-auto w-52"
+            />
+            <p className="mt-4 text-lg text-white">Building digital and people infrastructure.</p>
+            <address className="mt-6 not-italic leading-relaxed">
+              {contact.street},
               <br />
-              Along Onisha - Enugu Expressway
-              <br />
-              Opposite East-End Hotel, Awka
+              {contact.landmark}, {contact.city}, {contact.state}
+            </address>
+            <p className="mt-3">{contact.hours}</p>
+            <p className="mt-5 flex flex-col items-start gap-2 font-medium text-white">
+              <a href={contact.phoneHref} className={link}>
+                {contact.phone}
+              </a>
+              <a href={`mailto:${contact.email}`} className={link}>
+                {contact.email}
+              </a>
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-orange-100 to-red-100 rounded-full border border-orange-200 shadow-sm">
-              <div className="w-2 h-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-full animate-pulse"></div>
-              <span className="text-xs font-semibold text-gray-800">
-                Open 9am - 4pm (WAT)
-              </span>
-            </div>
           </div>
 
-          {/* Academy Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-gray-900 mb-4 relative inline-block">
-              Academy
-              <span className="absolute -bottom-1 left-0 w-8 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 rounded-full"></span>
-            </h3>
-            <ul className="space-y-3">
-              {academyItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="group flex items-center gap-2 text-sm text-gray-700 hover:text-orange-600 transition-all duration-300"
-                  >
-                    <span className="w-1 h-1 bg-gradient-to-r from-orange-500 to-red-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-gray-900 mb-4 relative inline-block">
-              Services
-              <span className="absolute -bottom-1 left-0 w-8 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 rounded-full"></span>
-            </h3>
-            <ul className="space-y-3">
-              {exploreCategories.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="group flex items-center gap-2 text-sm text-gray-700 hover:text-orange-600 transition-all duration-300"
-                  >
-                    <span className="w-1 h-1 bg-gradient-to-r from-orange-500 to-red-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact & Social */}
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <h3 className="text-lg font-bold text-gray-900 mb-4 relative inline-block">
-                Contact Us
-                <span className="absolute -bottom-1 left-0 w-8 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 rounded-full"></span>
-              </h3>
-              <div className="space-y-2">
-                <a 
-                  href="tel:+2348073735836" 
-                  className="block text-sm text-gray-700 hover:text-orange-600 transition-all duration-300 hover:translate-x-1"
-                >
-                  +234 80 7373 5836
-                </a>
-                <a
-                  href="mailto:hello@digitanotion.com.ng"
-                  className="block text-sm text-gray-700 hover:text-orange-600 transition-all duration-300 hover:translate-x-1"
-                >
-                  hello@digitanotion.com.ng
-                </a>
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5"
+          >
+            {groups.map((g) => (
+              <div key={g.id}>
+                <h2 className="font-semibold text-white">{g.name}</h2>
+                <ul className="mt-4 space-y-3 text-sm">
+                  {g.links.map((l) => (
+                    <li key={l.label}>
+                      <Link
+                        href={l.href}
+                        {...(l.href.startsWith("http") && { rel: "noopener" })}
+                        className={link}
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            ))}
+          </nav>
+        </div>
 
-            {/* Social Links */}
-            <div className="space-y-3">
-              <h4 className="text-sm font-semibold text-gray-900">Follow Us</h4>
-              <div className="flex gap-3">
-                {[
-                  { 
-                    href: "https://facebook.com/digitanotion", 
-                    icon: <FaFacebookF />, 
-                    label: "Facebook",
-                    color: "hover:bg-blue-600"
-                  },
-                  { 
-                    href: "https://www.instagram.com/digitanotionsystems/", 
-                    icon: <FaInstagram />, 
-                    label: "Instagram",
-                    color: "hover:bg-gradient-to-br from-orange-400 to-pink-600"
-                  },
-                  { 
-                    href: "https://twitter.com/digitanotion", 
-                    icon: <FaXTwitter />, 
-                    label: "Twitter",
-                    color: "hover:bg-black"
-                  },
-                  { 
-                    href: "https://linkedin.com/company/digitanotion", 
-                    icon: <FaLinkedinIn />, 
-                    label: "LinkedIn",
-                    color: "hover:bg-blue-700"
-                  },
-                ].map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className={`flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-r from-orange-50 to-red-50 text-gray-700 border border-orange-200 hover:text-white transition-all duration-300 ${social.color} hover:scale-105 hover:shadow-lg hover:shadow-orange-500/20`}
-                  >
-                    <span className="text-lg">{social.icon}</span>
+        <nav aria-label="Policies" className="mt-14 border-t border-white/15 pt-8">
+          <ul className="flex flex-wrap gap-x-7 gap-y-3 text-sm">
+            {legalLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={link}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-8 flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm">© {new Date().getFullYear()} Digitanotion Limited</p>
+          <ul className="flex gap-6 text-lg">
+            {socials.map(({ name, href }) => {
+              const Icon = icons[name];
+              return (
+                <li key={name}>
+                  <a href={href} target="_blank" rel="noopener" aria-label={name} className={`block ${link}`}>
+                    <Icon aria-hidden="true" />
                   </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Divider with gradient */}
-        <div className="relative my-8">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-orange-200"></div>
-          </div>
-          <div className="relative flex justify-center">
-            <div className="px-4 bg-white">
-              <div className="w-16 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 rounded-full"></div>
-            </div>
-          </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="text-sm text-gray-600 font-medium">
-            Copyright © {new Date().getFullYear()} Digitanotion. All rights reserved.
-          </div>
-          
-          {/* Tagline with orange-red accent */}
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-gray-700 font-medium">Building Digital and People Infrastructure.</span>
-            <div className="flex gap-1">
-              <div className="w-1 h-1 bg-orange-500 rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></div>
-              <div className="w-1 h-1 bg-orange-600 rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></div>
-              <div className="w-1 h-1 bg-red-500 rounded-full animate-bounce" style={{ animationDelay: "300ms" }}></div>
-            </div>
-          </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </footer>

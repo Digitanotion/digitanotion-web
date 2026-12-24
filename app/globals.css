@@ -59,6 +59,9 @@
 }
 
 @theme inline {
+  --color-ink: #1c0f0d;
+  --color-flame: #ff8400;
+  --color-mist: #f6f5f5;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-bg-secondary: var(--bg-secondary);
@@ -197,4 +200,58 @@ video::-webkit-media-controls-enclosure {
 
 video::-webkit-media-controls-panel {
   display: none !important;
+}
+
+/* Homepage: sections ease in as they scroll into view. Browsers without
+   scroll timelines, and people who prefer less motion, see them in place. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  .hero-screen {
+    animation: hero-screen 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero-dot {
+    animation: hero-dot 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(250ms + var(--i, 0) * 60ms);
+    translate: calc(var(--px, 0) * var(--depth) * 1px) calc(var(--py, 0) * var(--depth) * 1px);
+    transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* Sizes inside the hero artwork are measured from its own width (cqw). */
+.hero-mark {
+  container-type: inline-size;
+}
+
+/* People and colours slide out from behind the screen. */
+@keyframes hero-dot {
+  from {
+    transform: translate(var(--fx), var(--fy)) scale(0.3);
+  }
+}
+
+@keyframes hero-screen {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
 }

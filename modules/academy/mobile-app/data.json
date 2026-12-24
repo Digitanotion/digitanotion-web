@@ -1,0 +1,177 @@
+{
+  "courseId": "mobile-app-development",
+  "seo": {
+    "title": "Mobile App Development Course in Awka, Nigeria",
+    "description": "Learn to design, build and publish mobile apps with Flutter in a 15-week, project-based course at Digitanotion Academy in Awka."
+  },
+  "hero": {
+    "title": "Mobile App Development",
+    "tagline": "Build one app that runs on both Android and iPhone. You'll learn Flutter and Dart, from your first screen to the app store.",
+    "level": "Intermediate",
+    "durationLabel": "15 weeks",
+    "labCountLabel": "15+ projects"
+  },
+  "location": {
+    "typeLabel": "Onsite",
+    "onsiteDetails": "Suite 6, Mgbajiaka Area, Along Onitsha–Enugu Expressway, Awka",
+    "scheduleLabel": "Class days are agreed with each group"
+  },
+  "cohorts": {
+    "nextStartLabel": "Ask us for the next start date",
+    "upcoming": []
+  },
+  "pricing": {
+    "currencySymbol": "₦",
+    "fullCoursePrice": 270000,
+    "fullCourseOriginalPrice": 450000
+  },
+  "beforeYouStart": "You should know the basics of programming in any language and be comfortable with a computer. We check each student's readiness before class starts.",
+  "learningOutcomes": [
+    "Build Android and iPhone apps with Flutter",
+    "Write clean code in Dart",
+    "Connect apps to online services",
+    "Add sign-in and storage with Firebase",
+    "Design screens that feel natural to use",
+    "Prepare and publish an app"
+  ],
+  "certificates": {
+    "fullCourseCertificateLabel": "Digitanotion Certified Flutter Developer certificate",
+    "fullCourseCertificateNote": "Awarded when you finish the course and score at least 70% in your final project."
+  },
+  "modules": [
+    {
+      "id": "module-1",
+      "order": 1,
+      "title": "Dart programming",
+      "durationLabel": null,
+      "summary": "The language behind Flutter.",
+      "whatYouWillLearn": [
+        "Dart syntax and data types",
+        "Object-oriented programming",
+        "Working with tasks that take time"
+      ],
+      "labs": [],
+      "skills": [
+        "Dart"
+      ]
+    },
+    {
+      "id": "module-2",
+      "order": 2,
+      "title": "Flutter screens",
+      "durationLabel": null,
+      "summary": "Build screens that look right on every phone.",
+      "whatYouWillLearn": [
+        "Widgets and layouts",
+        "Android and iPhone design styles",
+        "Animation and custom components"
+      ],
+      "labs": [],
+      "skills": [
+        "Flutter",
+        "Interface design"
+      ]
+    },
+    {
+      "id": "module-3",
+      "order": 3,
+      "title": "State and app structure",
+      "durationLabel": null,
+      "summary": "Organise your code so the app can grow.",
+      "whatYouWillLearn": [
+        "Provider, Bloc and Riverpod",
+        "App architecture",
+        "Clean code habits"
+      ],
+      "labs": [],
+      "skills": [
+        "State management",
+        "Architecture"
+      ]
+    },
+    {
+      "id": "module-4",
+      "order": 4,
+      "title": "Online services and APIs",
+      "durationLabel": null,
+      "summary": "Bring live data into your app.",
+      "whatYouWillLearn": [
+        "Connecting to APIs",
+        "Sign-in and accounts",
+        "Databases and storage with Firebase"
+      ],
+      "labs": [],
+      "skills": [
+        "APIs",
+        "Firebase"
+      ]
+    },
+    {
+      "id": "module-5",
+      "order": 5,
+      "title": "Advanced features and publishing",
+      "durationLabel": null,
+      "summary": "Use the phone's features and prepare for the stores.",
+      "whatYouWillLearn": [
+        "Notifications, maps and camera",
+        "Saving data on the phone",
+        "Google Play and App Store rules"
+      ],
+      "labs": [],
+      "skills": [
+        "App publishing"
+      ]
+    },
+    {
+      "id": "module-6",
+      "order": 6,
+      "title": "Capstone project",
+      "durationLabel": null,
+      "summary": "Build, test and release your own app.",
+      "whatYouWillLearn": [
+        "Planning your app",
+        "Testing and fixing",
+        "Releasing it"
+      ],
+      "labs": [],
+      "skills": [
+        "Testing",
+        "Project delivery"
+      ]
+    }
+  ],
+  "whatsapp": {
+    "phone": "2348073735836",
+    "messageTemplate": "Hi! I'm interested in the {courseTitle} course. How do I get started?"
+  },
+  "faqs": [
+    {
+      "question": "Why Flutter?",
+      "answer": "You write the code once and it runs on both Android and iPhone. That saves time, and it is widely used."
+    },
+    {
+      "question": "Do I need a Mac?",
+      "answer": "Not to learn. You can build Android apps on any laptop. Publishing to the Apple App Store does need a Mac."
+    },
+    {
+      "question": "What will I build?",
+      "answer": "Apps such as an online shop, a task manager and a weather app, then a capstone based on your own idea."
+    },
+    {
+      "question": "How much time does it take each week?",
+      "answer": "Plan for 18 to 22 hours, including 6 hours of live classes."
+    },
+    {
+      "question": "Will I get a certificate?",
+      "answer": "Yes. When you finish the course and score at least 70% in your final project, you receive the Digitanotion Certified Flutter Developer certificate. Employers can check it online."
+    },
+    {
+      "question": "What support will I get?",
+      "answer": "You learn with a mentor, get feedback on your work, and can ask for one-on-one help during office hours. You also join a community of other students."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "You can be refunded if your class has not started. Our refund policy explains how it works."
+    }
+  ]
+}

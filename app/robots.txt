@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://digitanotion.com.ng/sitemap.xml
+Sitemap: https://www.digitanotion.com.ng/sitemap.xml
 
 # Googlebot
 User-agent: Googlebot

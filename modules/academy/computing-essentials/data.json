@@ -1,0 +1,129 @@
+{
+  "courseId": "computing-essentials",
+  "seo": {
+    "title": "Computer Training for Beginners in Awka, Nigeria",
+    "description": "Learn computer basics, documents, spreadsheets, email, online safety and AI tools in four weeks at Digitanotion Academy in Awka."
+  },
+  "hero": {
+    "title": "Computing Essentials",
+    "tagline": "Learn to use a computer with confidence: files, documents, email, the internet and AI tools. This is the place to start if technology is new to you.",
+    "level": "Beginner",
+    "durationLabel": "4 weeks",
+    "labCountLabel": null
+  },
+  "location": {
+    "typeLabel": "Onsite",
+    "onsiteDetails": "Suite 6, Mgbajiaka Area, Along Onitsha–Enugu Expressway, Awka",
+    "scheduleLabel": "Class days are agreed with each group"
+  },
+  "cohorts": {
+    "nextStartLabel": "Ask us for the next start date",
+    "upcoming": []
+  },
+  "pricing": {
+    "currencySymbol": "₦",
+    "fullCoursePrice": 65000,
+    "fullCourseOriginalPrice": 100000
+  },
+  "beforeYouStart": "Nothing. This course starts from the very beginning.",
+  "learningOutcomes": [
+    "Use a computer with confidence",
+    "Create documents and spreadsheets",
+    "Use the internet and email safely",
+    "Keep files and folders in order",
+    "Store and share work in the cloud",
+    "Fix common computer problems"
+  ],
+  "certificates": {
+    "fullCourseCertificateLabel": "Digitanotion Academy Certificate of Completion",
+    "fullCourseCertificateNote": "Awarded when you finish the course and score at least 70% in your final project."
+  },
+  "modules": [
+    {
+      "id": "module-1",
+      "order": 1,
+      "title": "Computer mastery and digital tools",
+      "durationLabel": null,
+      "summary": "Get comfortable with the machine, the internet and everyday tools.",
+      "whatYouWillLearn": [
+        "How a computer works, inside and out",
+        "Operating systems, files and folders",
+        "Installing software and solving common problems",
+        "Using the internet and email"
+      ],
+      "labs": [],
+      "skills": [
+        "Computer basics",
+        "File management",
+        "Troubleshooting"
+      ]
+    },
+    {
+      "id": "module-2",
+      "order": 2,
+      "title": "Workplace and productivity tools",
+      "durationLabel": null,
+      "summary": "Use the tools offices use every day, online and offline.",
+      "whatYouWillLearn": [
+        "Documents, spreadsheets and presentations",
+        "Google Docs, Sheets and Microsoft Office",
+        "Saving and sharing work in the cloud",
+        "Working safely online"
+      ],
+      "labs": [],
+      "skills": [
+        "Microsoft Office",
+        "Google tools",
+        "Cloud storage",
+        "Online safety"
+      ]
+    },
+    {
+      "id": "module-3",
+      "order": 3,
+      "title": "Artificial intelligence basics",
+      "durationLabel": null,
+      "summary": "Use AI tools to work faster, and know when not to trust them.",
+      "whatYouWillLearn": [
+        "What AI is, in plain language",
+        "Asking AI tools good questions",
+        "Using AI for writing, research and planning"
+      ],
+      "labs": [],
+      "skills": [
+        "AI fundamentals",
+        "Productivity"
+      ]
+    }
+  ],
+  "whatsapp": {
+    "phone": "2348073735836",
+    "messageTemplate": "Hi! I'm interested in the {courseTitle} course. How do I get started?"
+  },
+  "faqs": [
+    {
+      "question": "Who is this course for?",
+      "answer": "Complete beginners, students, job seekers, people changing careers, and anyone who needs computer skills for work."
+    },
+    {
+      "question": "What do I need to join?",
+      "answer": "Just yourself. You don't need any computer knowledge. If you have a laptop, bring it so you can practise at home."
+    },
+    {
+      "question": "Will I get a certificate?",
+      "answer": "Yes. When you finish the course and score at least 70% in your final project, you receive the Digitanotion Academy Certificate of Completion. Employers can check it online."
+    },
+    {
+      "question": "What if I miss a class?",
+      "answer": "Tell the Academy before the class if you can. You can then arrange a session with a mentor to catch up."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "You can be refunded if your class has not started. Our refund policy explains how it works."
+    },
+    {
+      "question": "What can I do after this course?",
+      "answer": "You will be ready for office work that needs computer skills, or to continue to Web Fundamentals, Cybersecurity Foundations or Data Analysis."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "courseId": "web-fundamentals",
+  "seo": {
+    "title": "Web Development Course for Beginners in Awka",
+    "description": "Learn HTML, CSS and JavaScript from scratch in nine weeks at Digitanotion Academy, onsite in Awka or online."
+  },
+  "hero": {
+    "title": "Web Development Fundamentals",
+    "tagline": "Build real websites from scratch with HTML, CSS and JavaScript, and put them live on the internet. No coding experience needed.",
+    "level": "Beginner",
+    "durationLabel": "9 weeks",
+    "labCountLabel": "3 projects"
+  },
+  "location": {
+    "typeLabel": "Onsite or Online",
+    "onsiteDetails": "Suite 6, Mgbajiaka Area, Along Onitsha–Enugu Expressway, Awka",
+    "onlineDetails": "Join live from anywhere — all you need is a laptop and internet",
+    "scheduleLabel": "Class days are agreed with each group"
+  },
+  "cohorts": {
+    "nextStartLabel": "Ask us for the next start date",
+    "upcoming": []
+  },
+  "pricing": {
+    "currencySymbol": "₦",
+    "fullCoursePrice": 100000,
+    "fullCourseOriginalPrice": 150000
+  },
+  "beforeYouStart": "No coding experience. You should be able to use a computer and browse the internet.",
+  "learningOutcomes": [
+    "Build websites that work on phones and computers",
+    "Understand how the web works",
+    "Make pages interactive with JavaScript",
+    "Put a website live on your own domain",
+    "Help your pages get found on Google",
+    "Leave with a portfolio website"
+  ],
+  "certificates": {
+    "fullCourseCertificateLabel": "Digitanotion Certified Web Developer - Fundamentals certificate",
+    "fullCourseCertificateNote": "Awarded when you finish the course and score at least 70% in your final project."
+  },
+  "modules": [
+    {
+      "id": "module-1",
+      "order": 1,
+      "title": "Web foundations and HTML",
+      "durationLabel": "2 weeks",
+      "summary": "How websites work, and how to give a page its structure.",
+      "whatYouWillLearn": [
+        "How browsers and servers talk to each other",
+        "Writing clean, meaningful HTML",
+        "Forms, tables and links",
+        "Making pages everyone can use"
+      ],
+      "labs": [],
+      "skills": [
+        "HTML",
+        "Accessibility"
+      ]
+    },
+    {
+      "id": "module-2",
+      "order": 2,
+      "title": "CSS and responsive design",
+      "durationLabel": "2 weeks",
+      "summary": "Make your pages look good on every screen.",
+      "whatYouWillLearn": [
+        "Colours, type and spacing",
+        "Flexbox and Grid layouts",
+        "Designing for phones first",
+        "Simple animation"
+      ],
+      "labs": [],
+      "skills": [
+        "CSS",
+        "Responsive design"
+      ]
+    },
+    {
+      "id": "module-3",
+      "order": 3,
+      "title": "JavaScript fundamentals",
+      "durationLabel": "2 weeks",
+      "summary": "Make your pages respond to people. You'll build a working calculator.",
+      "whatYouWillLearn": [
+        "Variables, data types and functions",
+        "Changing a page while it is open",
+        "Responding to clicks and typing",
+        "Solving problems step by step"
+      ],
+      "labs": [],
+      "skills": [
+        "JavaScript",
+        "Problem solving"
+      ]
+    },
+    {
+      "id": "module-4",
+      "order": 4,
+      "title": "Web design and structure",
+      "durationLabel": "1 week",
+      "summary": "Plan a site that is easy to use and easy to maintain.",
+      "whatYouWillLearn": [
+        "Basics of interface design",
+        "Colour and typography",
+        "Organising project files"
+      ],
+      "labs": [],
+      "skills": [
+        "Interface design"
+      ]
+    },
+    {
+      "id": "module-5",
+      "order": 5,
+      "title": "Going live",
+      "durationLabel": "1 week",
+      "summary": "Move your site from your laptop to the internet.",
+      "whatYouWillLearn": [
+        "Domains and hosting",
+        "Uploading your files",
+        "Finding and fixing bugs with browser tools"
+      ],
+      "labs": [],
+      "skills": [
+        "Hosting",
+        "Debugging"
+      ]
+    },
+    {
+      "id": "module-6",
+      "order": 6,
+      "title": "Portfolio project",
+      "durationLabel": "1 week",
+      "summary": "Build and launch your own portfolio website.",
+      "whatYouWillLearn": [
+        "Planning and building a complete site",
+        "Helping people find it on Google",
+        "Launching it live"
+      ],
+      "labs": [],
+      "skills": [
+        "Search basics",
+        "Project delivery"
+      ]
+    }
+  ],
+  "whatsapp": {
+    "phone": "2348073735836",
+    "messageTemplate": "Hi! I'm interested in the {courseTitle} course. How do I get started?"
+  },
+  "faqs": [
+    {
+      "question": "Can I join if I have never written code?",
+      "answer": "Yes. The course is made for complete beginners and starts from how the internet works."
+    },
+    {
+      "question": "Why start without a framework?",
+      "answer": "Tools like React are much easier once you know what is happening underneath. You will also be able to fix problems faster."
+    },
+    {
+      "question": "How is this different from the Front-End course?",
+      "answer": "This course teaches HTML, CSS and JavaScript from zero. The Front-End course moves on to React and Next.js and suits people who know the basics."
+    },
+    {
+      "question": "Do I need a powerful computer?",
+      "answer": "No. A laptop with 4GB of memory is enough, though 8GB is better. The software we use is free."
+    },
+    {
+      "question": "Will I get a certificate?",
+      "answer": "Yes. When you finish the course and score at least 70% in your final project, you receive the Digitanotion Certified Web Developer - Fundamentals certificate. Employers can check it online."
+    },
+    {
+      "question": "What support will I get?",
+      "answer": "You learn with a mentor, get feedback on your work, and can ask for one-on-one help during office hours. You also join a community of other students."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "You can be refunded if your class has not started. Our refund policy explains how it works."
+    }
+  ]
+}

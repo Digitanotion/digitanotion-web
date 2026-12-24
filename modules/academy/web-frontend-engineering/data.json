@@ -1,0 +1,179 @@
+{
+  "courseId": "web-frontend-engineering",
+  "seo": {
+    "title": "Front-End Development Course: React & Next.js, Awka",
+    "description": "Learn React, Next.js and TypeScript in a 12-week, project-based course at Digitanotion Academy, onsite in Awka or online."
+  },
+  "hero": {
+    "title": "Web Front-End Engineering",
+    "tagline": "Build fast, modern web apps with React and Next.js, and learn to launch them the way professional teams do.",
+    "level": "Intermediate",
+    "durationLabel": "12 weeks",
+    "labCountLabel": "15+ projects"
+  },
+  "location": {
+    "typeLabel": "Onsite or Online",
+    "onsiteDetails": "Suite 6, Mgbajiaka Area, Along Onitsha–Enugu Expressway, Awka",
+    "onlineDetails": "Join live from anywhere — all you need is a laptop and internet",
+    "scheduleLabel": "Class days are agreed with each group"
+  },
+  "cohorts": {
+    "nextStartLabel": "Ask us for the next start date",
+    "upcoming": []
+  },
+  "pricing": {
+    "currencySymbol": "₦",
+    "fullCoursePrice": 160000,
+    "fullCourseOriginalPrice": 250000
+  },
+  "beforeYouStart": "You should be comfortable with a computer. If you have never written code, take Web Development Fundamentals first.",
+  "learningOutcomes": [
+    "Build complete apps with React and Next.js",
+    "Write safer code with TypeScript",
+    "Connect pages to live data",
+    "Manage complex state in an app",
+    "Make websites load fast",
+    "Launch and monitor your work online"
+  ],
+  "certificates": {
+    "fullCourseCertificateLabel": "Digitanotion Certified Front-End Engineer certificate",
+    "fullCourseCertificateNote": "Awarded when you finish the course and score at least 70% in your final project."
+  },
+  "modules": [
+    {
+      "id": "module-1",
+      "order": 1,
+      "title": "Introduction to front-end",
+      "durationLabel": "2 weeks",
+      "summary": "A firm grip on the languages every web page is made of.",
+      "whatYouWillLearn": [
+        "HTML and CSS",
+        "JavaScript fundamentals"
+      ],
+      "labs": [],
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "module-2",
+      "order": 2,
+      "title": "React and Next.js",
+      "durationLabel": "3 weeks",
+      "summary": "Build pages from reusable parts and connect them to data.",
+      "whatYouWillLearn": [
+        "Components and hooks",
+        "Routing and server components",
+        "Fetching data and building API routes"
+      ],
+      "labs": [],
+      "skills": [
+        "React",
+        "Next.js"
+      ]
+    },
+    {
+      "id": "module-3",
+      "order": 3,
+      "title": "State management",
+      "durationLabel": "2 weeks",
+      "summary": "Keep larger apps predictable as they grow.",
+      "whatYouWillLearn": [
+        "Context and shared state",
+        "Zustand and React Query",
+        "Type-safe code with TypeScript"
+      ],
+      "labs": [],
+      "skills": [
+        "State management",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "module-4",
+      "order": 4,
+      "title": "Hosting and deployment",
+      "durationLabel": "1 week",
+      "summary": "Ship your work and keep it running.",
+      "whatYouWillLearn": [
+        "Deploying to Vercel",
+        "Domains and environment settings",
+        "Automatic builds and monitoring"
+      ],
+      "labs": [],
+      "skills": [
+        "Deployment"
+      ]
+    },
+    {
+      "id": "module-5",
+      "order": 5,
+      "title": "Performance",
+      "durationLabel": "2 weeks",
+      "summary": "Find out why a page is slow, then fix it.",
+      "whatYouWillLearn": [
+        "Core Web Vitals",
+        "Lazy loading and code splitting",
+        "Images and caching"
+      ],
+      "labs": [],
+      "skills": [
+        "Performance",
+        "Search basics"
+      ]
+    },
+    {
+      "id": "module-6",
+      "order": 6,
+      "title": "Capstone project",
+      "durationLabel": "2 weeks",
+      "summary": "Build, test and launch a full application of your own.",
+      "whatYouWillLearn": [
+        "Planning a real product",
+        "Testing and debugging",
+        "Launching to real users"
+      ],
+      "labs": [],
+      "skills": [
+        "Testing",
+        "Project delivery"
+      ]
+    }
+  ],
+  "whatsapp": {
+    "phone": "2348073735836",
+    "messageTemplate": "Hi! I'm interested in the {courseTitle} course. How do I get started?"
+  },
+  "faqs": [
+    {
+      "question": "Do I need to know how to code?",
+      "answer": "It helps a lot. We recommend Web Development Fundamentals first, or the same knowledge from elsewhere."
+    },
+    {
+      "question": "What tools will I use?",
+      "answer": "React, Next.js, TypeScript, Tailwind CSS, React Query, Zustand, Git and Vercel."
+    },
+    {
+      "question": "What will I build?",
+      "answer": "More than 15 practice projects, ending with a capstone you plan and launch yourself."
+    },
+    {
+      "question": "How much time does it take each week?",
+      "answer": "Plan for about 12 hours: 6 hours of live classes, and the rest for projects and practice."
+    },
+    {
+      "question": "Will I get a certificate?",
+      "answer": "Yes. When you finish the course and score at least 70% in your final project, you receive the Digitanotion Certified Front-End Engineer certificate. Employers can check it online."
+    },
+    {
+      "question": "What support will I get?",
+      "answer": "You learn with a mentor, get feedback on your work, and can ask for one-on-one help during office hours. You also join a community of other students."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "You can be refunded if your class has not started. Our refund policy explains how it works."
+    }
+  ]
+}

@@ -1,5 +1,18 @@
-import MobileAppDevelopment from "@/modules/academy/mobile-app/index";
+import StructuredData from "@/components/StructuredData";
+import data from "@/modules/academy/mobile-app/data.json";
+import { buildCourseMetadata } from "@/modules/academy/shared/build-metadata";
+import { buildCourseStructuredData } from "@/modules/academy/shared/build-structured-data";
+import CoursePage from "@/modules/academy/shared/course-page";
 
-export default function MobileAppDevelopmentPage() {
-  return <MobileAppDevelopment />;
+const url = "https://www.digitanotion.com.ng/academy/mobile-app";
+
+export const metadata = buildCourseMetadata(data, url);
+
+export default function Page() {
+  return (
+    <>
+      <StructuredData data={buildCourseStructuredData(data, url)} />
+      <CoursePage data={data} />
+    </>
+  );
 }

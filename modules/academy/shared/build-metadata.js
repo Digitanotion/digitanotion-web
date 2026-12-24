@@ -13,7 +13,7 @@ export function buildCourseMetadata(data, canonicalUrl) {
   const { title, description, keywords } = data.seo;
 
   return {
-    title,
+    title: { absolute: `${title.replace(/ \| Digitanotion Academy$/, "")} | Digitanotion Academy` },
     description,
     keywords,
     alternates: {
@@ -26,12 +26,14 @@ export function buildCourseMetadata(data, canonicalUrl) {
       siteName: "Digitanotion Academy",
       type: "website",
       locale: "en_NG",
+      images: ["/opengraph-image.png"],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       site: "@digitanotion",
+      images: ["/twitter-image.png"],
     },
   };
 }

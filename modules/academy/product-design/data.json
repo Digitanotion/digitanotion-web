@@ -1,0 +1,210 @@
+{
+  "courseId": "product-design",
+  "seo": {
+    "title": "Product Design (UI/UX) Course in Awka, Nigeria",
+    "description": "Learn UI/UX design, user research, Figma and prototyping in 10 weeks at Digitanotion Academy, onsite in Awka or online."
+  },
+  "hero": {
+    "title": "Product Design (UI/UX)",
+    "tagline": "Design apps and websites people understand at first glance. You'll learn research, Figma and prototyping, and leave with a portfolio.",
+    "level": "Intermediate",
+    "durationLabel": "10 weeks",
+    "labCountLabel": "15+ projects"
+  },
+  "location": {
+    "typeLabel": "Onsite or Online",
+    "onsiteDetails": "Suite 6, Mgbajiaka Area, Along Onitsha–Enugu Expressway, Awka",
+    "onlineDetails": "Join live from anywhere — all you need is a laptop and internet",
+    "scheduleLabel": "Class days are agreed with each group"
+  },
+  "cohorts": {
+    "nextStartLabel": "Ask us for the next start date",
+    "upcoming": []
+  },
+  "pricing": {
+    "currencySymbol": "₦",
+    "fullCoursePrice": 120000,
+    "fullCourseOriginalPrice": 150000
+  },
+  "beforeYouStart": "Basic computer skills and a laptop. You don't need any design experience.",
+  "learningOutcomes": [
+    "Work confidently in Figma",
+    "Interview users and test your ideas",
+    "Turn sketches into working prototypes",
+    "Design for phones and the web",
+    "Build a design system",
+    "Explain and defend your design choices"
+  ],
+  "certificates": {
+    "fullCourseCertificateLabel": "Digitanotion Product Design certificate",
+    "fullCourseCertificateNote": "Awarded when you finish the course and score at least 70% in your final project."
+  },
+  "modules": [
+    {
+      "id": "module-1",
+      "order": 1,
+      "title": "Design thinking",
+      "durationLabel": "1 week",
+      "summary": "Understand the person before you draw the screen.",
+      "whatYouWillLearn": [
+        "Learning what users need",
+        "Framing the right problem",
+        "Coming up with ideas"
+      ],
+      "labs": [],
+      "skills": [
+        "Design thinking"
+      ]
+    },
+    {
+      "id": "module-2",
+      "order": 2,
+      "title": "Figma",
+      "durationLabel": "2 weeks",
+      "summary": "Get fluent in the tool design teams use.",
+      "whatYouWillLearn": [
+        "Frames and auto layout",
+        "Components and variants",
+        "Interactive parts"
+      ],
+      "labs": [],
+      "skills": [
+        "Figma"
+      ]
+    },
+    {
+      "id": "module-3",
+      "order": 3,
+      "title": "Visual design",
+      "durationLabel": "1.5 weeks",
+      "summary": "Make screens clear and consistent.",
+      "whatYouWillLearn": [
+        "Colour and typography",
+        "Spacing and grids",
+        "Visual hierarchy"
+      ],
+      "labs": [],
+      "skills": [
+        "Visual design"
+      ]
+    },
+    {
+      "id": "module-4",
+      "order": 4,
+      "title": "Wireframes and prototypes",
+      "durationLabel": "1.5 weeks",
+      "summary": "Test an idea before anyone writes code.",
+      "whatYouWillLearn": [
+        "Low to high detail wireframes",
+        "User flows",
+        "Clickable prototypes"
+      ],
+      "labs": [],
+      "skills": [
+        "Wireframing",
+        "Prototyping"
+      ]
+    },
+    {
+      "id": "module-5",
+      "order": 5,
+      "title": "Research and usability testing",
+      "durationLabel": "1 week",
+      "summary": "Watch real people use your design, then improve it.",
+      "whatYouWillLearn": [
+        "Interviews and surveys",
+        "Usability tests",
+        "Making decisions from evidence"
+      ],
+      "labs": [],
+      "skills": [
+        "User research"
+      ]
+    },
+    {
+      "id": "module-6",
+      "order": 6,
+      "title": "Mobile and web interfaces",
+      "durationLabel": "1 week",
+      "summary": "Design for the way each device works.",
+      "whatYouWillLearn": [
+        "iPhone and Android patterns",
+        "Responsive layouts"
+      ],
+      "labs": [],
+      "skills": [
+        "Interface design"
+      ]
+    },
+    {
+      "id": "module-7",
+      "order": 7,
+      "title": "Design systems",
+      "durationLabel": "1 week",
+      "summary": "Keep a growing product consistent.",
+      "whatYouWillLearn": [
+        "Component libraries",
+        "Design tokens",
+        "Handing over to developers"
+      ],
+      "labs": [],
+      "skills": [
+        "Design systems"
+      ]
+    },
+    {
+      "id": "module-8",
+      "order": 8,
+      "title": "Portfolio and career",
+      "durationLabel": "1 week",
+      "summary": "Show your work so people want to hire you.",
+      "whatYouWillLearn": [
+        "Writing case studies",
+        "Presenting your designs",
+        "Preparing for interviews"
+      ],
+      "labs": [],
+      "skills": [
+        "Portfolio"
+      ]
+    }
+  ],
+  "whatsapp": {
+    "phone": "2348073735836",
+    "messageTemplate": "Hi! I'm interested in the {courseTitle} course. How do I get started?"
+  },
+  "faqs": [
+    {
+      "question": "Do I need design experience?",
+      "answer": "No. You need basic computer skills and a willingness to learn."
+    },
+    {
+      "question": "What is the difference between UI and UX?",
+      "answer": "UX is how a product works and feels to use. UI is how it looks. This course teaches both."
+    },
+    {
+      "question": "Can I join online?",
+      "answer": "Yes. You can join live classes online or come to the classroom in Awka."
+    },
+    {
+      "question": "What software do I need?",
+      "answer": "Figma, which is free to start with. We help you set it up on the first day."
+    },
+    {
+      "question": "Will I have a portfolio?",
+      "answer": "Yes. You will complete more than 15 projects and turn the best into case studies."
+    },
+    {
+      "question": "Will I get a certificate?",
+      "answer": "Yes. When you finish the course and score at least 70% in your final project, you receive the Digitanotion Product Design certificate. Employers can check it online."
+    },
+    {
+      "question": "What support will I get?",
+      "answer": "You learn with a mentor, get feedback on your work, and can ask for one-on-one help during office hours. You also join a community of other students."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "You can be refunded if your class has not started. Our refund policy explains how it works."
+    }
+  ]
+}

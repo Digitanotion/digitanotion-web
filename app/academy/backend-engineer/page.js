@@ -1,17 +1,18 @@
-import BackendEngineer from "@/modules/academy/backend-engineer/index";
-import {
-  backendEngineerMetadata,
-  backendEngineerStructuredData,
-} from "./metadata";
 import StructuredData from "@/components/StructuredData";
+import data from "@/modules/academy/backend-engineer/data.json";
+import { buildCourseMetadata } from "@/modules/academy/shared/build-metadata";
+import { buildCourseStructuredData } from "@/modules/academy/shared/build-structured-data";
+import CoursePage from "@/modules/academy/shared/course-page";
 
-export const metadata = backendEngineerMetadata;
+const url = "https://www.digitanotion.com.ng/academy/backend-engineer";
 
-export default function BackendEngineerPage() {
+export const metadata = buildCourseMetadata(data, url);
+
+export default function Page() {
   return (
     <>
-      <StructuredData data={backendEngineerStructuredData} />
-      <BackendEngineer />
+      <StructuredData data={buildCourseStructuredData(data, url)} />
+      <CoursePage data={data} />
     </>
   );
 }

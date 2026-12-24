@@ -1,20 +1,18 @@
-import DataAnalysis from "@/modules/academy/data-analysis/index";
-import courseData from "@/modules/academy/data-analysis/data.json";
+import StructuredData from "@/components/StructuredData";
+import data from "@/modules/academy/data-analysis/data.json";
 import { buildCourseMetadata } from "@/modules/academy/shared/build-metadata";
 import { buildCourseStructuredData } from "@/modules/academy/shared/build-structured-data";
-import StructuredData from "@/components/StructuredData";
+import CoursePage from "@/modules/academy/shared/course-page";
 
-const CANONICAL_URL = "https://www.digitanotion.com.ng/academy/data-analysis";
+const url = "https://www.digitanotion.com.ng/academy/data-analysis";
 
-export const metadata = buildCourseMetadata(courseData, CANONICAL_URL);
+export const metadata = buildCourseMetadata(data, url);
 
-const structuredData = buildCourseStructuredData(courseData, CANONICAL_URL);
-
-export default function DataAnalysisPage() {
+export default function Page() {
   return (
     <>
-      <StructuredData data={structuredData} />
-      <DataAnalysis />
+      <StructuredData data={buildCourseStructuredData(data, url)} />
+      <CoursePage data={data} />
     </>
   );
 }
