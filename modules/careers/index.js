@@ -1,6 +1,7 @@
 import { contact } from "@/modules/home/site";
 import { principles } from "@/modules/home/home-data";
 import { Closing, LinkList, PageHero, RuledGrid, Section, TextLink, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const mail = (subject) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
 
@@ -15,8 +16,7 @@ export default function CareersPage() {
     <>
       <PageHero
         title="Do work that matters close to home."
-        image="/images/home/team.webp"
-        alt="The Digitanotion team wearing branded shirts"
+        photo={photos.team}
         actions={
           <>
             <a href={mail("Working at Digitanotion")} className={primary}>

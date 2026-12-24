@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { protectSteps } from "@/modules/home/home-data";
 import { Closing, Faq, PageHero, RuledGrid, Section, ServiceSchema, Steps, TextLink, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const services = [
   { title: "Security testing", text: "We attack your network, website, app or API the way a criminal would, with your written permission, then show you how to close each gap." },
@@ -24,6 +25,7 @@ export default function CyberSecurityPage() {
       <ServiceSchema name="Cybersecurity services" description="Security testing, monitoring, incident response, staff training and advice for businesses." path="/services/cyber-security" />
       <PageHero
         title="Find the weak spots before someone else does."
+        photo={photos.instructor}
         crumb={{ href: "/services", label: "All services" }}
         actions={
           <>

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight, FiPlus } from "react-icons/fi";
 import { TextLink, button, focus, outline, primary, wrap } from "@/modules/site/ui";
+import Capstone from "@/modules/academy/Capstone";
+import { photos } from "@/modules/site/photos";
 import ChapterNav from "./ChapterNav";
 import Hero from "./Hero";
 import { clientProducts, edgrid } from "./products-data";
@@ -245,17 +247,17 @@ function Train() {
         <div className="mt-14 grid gap-5 md:grid-cols-12">
           <div className="reveal relative aspect-[4/3] overflow-hidden rounded-3xl md:col-span-8 md:aspect-auto md:min-h-[26rem]">
             <Image
-              src="/images/academy/life/gallery-2.webp"
-              alt="Students working on laptops together in a Digitanotion Academy class in Awka"
+              src={photos.class.src}
+              alt={photos.class.alt}
               fill
               sizes="(min-width: 768px) 66vw, 100vw"
-              className="object-cover object-bottom"
+              className="object-cover"
             />
           </div>
           <div className="reveal relative aspect-[4/3] overflow-hidden rounded-3xl md:col-span-4 md:aspect-auto">
             <Image
-              src="/images/academy/life/gallery-5.webp"
-              alt="An instructor teaching a live cybersecurity class at Digitanotion Academy"
+              src={photos.trainer.src}
+              alt={photos.trainer.alt}
               fill
               sizes="(min-width: 768px) 33vw, 100vw"
               className="object-cover"
@@ -283,6 +285,10 @@ function Train() {
               </ul>
             </div>
           ))}
+        </div>
+
+        <div className="mt-20 lg:mt-28">
+          <Capstone inside />
         </div>
 
         <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
@@ -316,11 +322,11 @@ function Community() {
         <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="reveal relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-auto lg:min-h-[30rem]">
             <Image
-              src="/images/home/tech6.webp"
-              alt="Tech6Project participants in Digitanotion shirts during a group session"
+              src={photos.school.src}
+              alt={photos.school.alt}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+              className="object-cover object-bottom"
             />
           </div>
           <ul className="reveal border-t-2 border-ink">

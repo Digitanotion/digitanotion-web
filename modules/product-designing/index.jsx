@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
 import { Closing, PageHero, RuledGrid, Section, ServiceSchema, TextLink, focus, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const work = [
   { title: "Amcec Health", text: "A health blog.", href: "https://www.amcechealth.com/", image: "/projects/amcec.png" },
@@ -22,6 +23,7 @@ export default function ProductDesignPage() {
       <ServiceSchema name="Product design (UI/UX)" description="User research, wireframes, prototypes and design systems for websites, apps and software." path="/services/product-design" />
       <PageHero
         title="Design people understand without being told."
+        photo={photos.sharing}
         crumb={{ href: "/services", label: "All services" }}
         actions={
           <>

@@ -33,16 +33,17 @@ export function TextLink({ href, children, className = "" }) {
   );
 }
 
-/** Opens every inner page. Pass an image for a photo beside the words. */
-export function PageHero({ title, children, actions, image, alt, crumb }) {
+/** Opens every inner page. Pass a photo (see photos.js) to show beside the words. */
+export function PageHero({ title, children, actions, photo, image, alt, crumb }) {
+  const pic = photo || (image && { src: image, alt });
   return (
     <section className="bg-white">
       <div
         className={`${wrap} grid items-center gap-12 py-14 lg:py-20 ${
-          image ? "lg:grid-cols-12" : ""
+          pic ? "lg:grid-cols-12" : ""
         }`}
       >
-        <div className={image ? "lg:col-span-7" : "max-w-4xl"}>
+        <div className={pic ? "lg:col-span-7" : "max-w-4xl"}>
           {crumb && (
             <nav aria-label="Breadcrumb" className="mb-6">
               <Link
@@ -65,15 +66,15 @@ export function PageHero({ title, children, actions, image, alt, crumb }) {
             </div>
           )}
         </div>
-        {image && (
+        {pic && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-mist lg:col-span-5 lg:aspect-[4/5] lg:max-h-[34rem] lg:w-full">
             <Image
-              src={image}
-              alt={alt}
+              src={pic.src}
+              alt={pic.alt}
               fill
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
+              className={`object-cover ${pic.position || ""}`}
             />
           </div>
         )}
@@ -183,10 +184,11 @@ export function Steps({ items, dark }) {
   );
 }
 
-export function Photo({ src, alt, className = "", sizes = "(min-width: 1024px) 50vw, 100vw" }) {
+export function Photo({ photo, src, alt, className = "", sizes = "(min-width: 1024px) 50vw, 100vw" }) {
+  const pic = photo || { src, alt };
   return (
     <div className={`relative overflow-hidden rounded-3xl bg-mist ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+      <Image src={pic.src} alt={pic.alt} fill sizes={sizes} className={`object-cover ${pic.position || ""}`} />
     </div>
   );
 }

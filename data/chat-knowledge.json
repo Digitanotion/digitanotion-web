@@ -41,7 +41,7 @@
   "softwareProjectPricing": "For software and app projects, we quote the full project upfront, then break the cost into phases. Clients pay to start each phase, not the whole project at once — so you only pay for the next phase once you've approved the last one. Exact quotes depend on project scope, so direct anyone asking for a number to WhatsApp for a proper conversation.",
   "academy": {
     "model": "Pay As You Learn. Every modular course is broken into individual steps. On that course's own page, visitors can choose to take the full course at once (best overall value) or build their own plan by selecting just the steps they want, starting with whatever fits their budget. Every step earns its own Digitanotion Step Certificate, and finishing every step in a course also earns the Full Course Certificate. Steps are recommended in order since later steps often build on earlier ones, but nothing is locked — visitors are free to start wherever they like.",
-    "certificationJourney": "Learn → Do (hands-on labs) → Score 70%+ on a capstone → Certify → Experience (internship placement) → Grow (alumni network).",
+    "certificationJourney": "Learn → Do (hands-on labs) → Score 70%+ on a capstone presented to external examiners (experienced, respected industry professionals invited from outside the Academy, who judge fairly, correct and encourage) → Certify → Experience (internship placement) → Grow (alumni network).",
     "otherCourses": [
       {
         "name": "Computing Essentials",

@@ -75,7 +75,7 @@ function Mark({ scene }) {
             <Image src="/images/academy/life/gallery-5.webp" alt="" fill sizes="(min-width: 1024px) 440px, 260px" className="object-cover" />
           </div>
           <div aria-hidden="true" className={layer("train")}>
-            <Image src="/images/academy/life/gallery-2.webp" alt="" fill sizes="(min-width: 1024px) 440px, 260px" className="object-cover" />
+            <Image src="/images/life/class.webp" alt="" fill sizes="(min-width: 1024px) 440px, 260px" className="object-cover" />
           </div>
         </div>
       </div>

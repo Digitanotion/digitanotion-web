@@ -2,6 +2,8 @@
 const nextConfig = {
   images: {
     domains: ["res.cloudinary.com"],
+    // AVIF first: smaller than WebP at the same quality.
+    formats: ["image/avif", "image/webp"],
   },
   // Old addresses that other sites and search engines still link to.
   async redirects() {

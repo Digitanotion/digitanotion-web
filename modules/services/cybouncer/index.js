@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FiCheck } from "react-icons/fi";
 import { Closing, Faq, PageHero, RuledGrid, Section, ServiceSchema, TextLink, onDark, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const chat = (plan) =>
   `https://wa.me/2348073735836?text=${encodeURIComponent(`Hi! I'm interested in the CyBouncer ${plan} plan.`)}`;
@@ -49,6 +50,7 @@ export default function CyBouncerPage() {
       <ServiceSchema name="CyBouncer managed security" description="Monthly plans covering security monitoring, backups, updates and incident response for websites and apps." path="/services/cybouncer" />
       <PageHero
         title="CyBouncer looks after your website once it's live."
+        photo={photos.laptops}
         crumb={{ href: "/services", label: "All services" }}
         actions={
           <>

@@ -1,4 +1,5 @@
 import { Closing, PageHero, RuledGrid, Section, TextLink, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const sponsor = `https://wa.me/2348073735836?text=${encodeURIComponent("Hello! I'm interested in sponsoring students at Digitanotion Academy.")}`;
 
@@ -13,6 +14,7 @@ export default function ScholarshipPage() {
     <>
       <PageHero
         title="The 2026 scholarship has closed."
+        photo={photos.applause}
         actions={
           <>
             <a href={sponsor} target="_blank" rel="noopener" className={primary}>

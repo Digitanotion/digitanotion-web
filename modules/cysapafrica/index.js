@@ -1,4 +1,5 @@
 import { Closing, LinkList, PageHero, Photo, RuledGrid, Section, TextLink, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const COMMUNITY = "https://chat.whatsapp.com/LdIJKKrgsgA5g8GPNEaAwY?mode=gi_t";
 
@@ -27,8 +28,7 @@ export default function CySAPAfricaPage() {
     <>
       <PageHero
         title="Teaching Africa to stay safe online."
-        image="/images/home/tech6.webp"
-        alt="Young people in Digitanotion shirts during a group session"
+        photo={photos.school}
         actions={
           <>
             <a href={COMMUNITY} target="_blank" rel="noopener" className={primary}>

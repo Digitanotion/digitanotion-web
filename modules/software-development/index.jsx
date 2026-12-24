@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Projects from "@/modules/site/Projects";
 import { Closing, Faq, PageHero, RuledGrid, Section, ServiceSchema, TextLink, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const systems = [
   { title: "Stock and sales", text: "Know what you have, what sold and what to reorder, across every branch." },
@@ -24,6 +25,7 @@ export default function SoftwareDevelopmentPage() {
       <ServiceSchema name="Custom business software" description="Software for stock, bookings, payments and records, built around how an organisation works." path="/services/software-development" />
       <PageHero
         title="Software that fits the way you already work."
+        photo={photos.talking}
         crumb={{ href: "/services", label: "All services" }}
         actions={
           <>

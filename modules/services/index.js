@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Closing, PageHero, Photo, TextLink, h2, primary, wrap } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const parts = [
   {
     title: "Build",
     text: "Tell us how your business works and we design, build and launch the software to run it.",
-    image: "/images/home/team.webp",
-    alt: "The Digitanotion team in branded shirts",
+    photo: photos.atWork,
     links: [
       ["App and web development", "/services/app-development"],
       ["Business software", "/services/software-development"],
@@ -16,8 +16,7 @@ const parts = [
   {
     title: "Protect",
     text: "Our security team, CyBouncer, finds the weak spots in your systems and keeps watch over them.",
-    image: "/images/academy/life/gallery-5.webp",
-    alt: "An instructor teaching a live cybersecurity class at Digitanotion",
+    photo: photos.instructor,
     links: [
       ["Security services", "/services/cyber-security"],
       ["CyBouncer plans", "/services/cybouncer"],
@@ -27,8 +26,7 @@ const parts = [
   {
     title: "Train",
     text: "Courses for people starting out, changing career or sharpening the skills they have.",
-    image: "/images/academy/life/gallery-2.webp",
-    alt: "Students working together around laptops",
+    photo: photos.listening,
     links: [
       ["Digitanotion Academy", "/academy"],
       ["Innovation Labs for schools", "/dils"],
@@ -63,7 +61,7 @@ export default function ServicesPage() {
             aria-labelledby={`part-${i}`}
             className={`${wrap} reveal grid items-center gap-10 py-10 lg:grid-cols-2 lg:gap-16 lg:py-14`}
           >
-            <Photo src={p.image} alt={p.alt} className={`aspect-[4/3] ${i % 2 ? "lg:order-2" : ""}`} />
+            <Photo photo={p.photo} className={`aspect-[4/3] ${i % 2 ? "lg:order-2" : ""}`} />
             <div>
               <h2 id={`part-${i}`} className={`${h2} text-primary`}>
                 {p.title}

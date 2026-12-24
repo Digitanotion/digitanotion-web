@@ -12,23 +12,25 @@ import {
   focus,
   primary,
 } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
+import Capstone from "./Capstone";
 import { courseGroups } from "./courses";
 
 const journey = [
   { title: "Learn", text: "Live classes with weekly assessments, so you always know how you are doing." },
   { title: "Do", text: "Labs and projects in every course, ending with a capstone you plan yourself." },
-  { title: "Score", text: "Reach at least 70% in your capstone project." },
+  { title: "Present", text: "Show your capstone to examiners from outside the Academy and score at least 70%." },
   { title: "Certify", text: "Receive a certificate with a number employers can check online." },
   { title: "Experience", text: "Qualify for an internship at Digitanotion or with a partner." },
   { title: "Grow", text: "Join our alumni network and keep learning with people you know." },
 ];
 
-const photos = [
-  { src: "gallery-2", alt: "Students working together around laptops during a class", span: "col-span-2 row-span-2" },
-  { src: "gallery-5", alt: "An instructor teaching a live cybersecurity class" },
-  { src: "gallery-3", alt: "A team member presenting on a wall-mounted screen" },
-  { src: "gallery-7", alt: "Students gathered around a laptop, learning from each other" },
-  { src: "gallery-8", alt: "Students talking through a question at their laptops" },
+const gallery = [
+  { ...photos.class, span: "col-span-2 row-span-2" },
+  photos.trainer,
+  photos.instructor,
+  photos.applause,
+  photos.sharing,
 ];
 
 const soon = [
@@ -55,7 +57,11 @@ const faqs = [
   },
   {
     q: "Will I get a certificate?",
-    a: "Yes. You receive a certificate when you complete a course and score at least 70% in your capstone. Employers can check it on our website using its number.",
+    a: "Yes. You receive a certificate when you complete a course, present your capstone and score at least 70%. Employers can check it on our website using its number.",
+  },
+  {
+    q: "Who examines my capstone project?",
+    a: "Experienced professionals we invite from outside the Academy, respected in their fields. They judge your work fairly, show you what to improve and encourage you.",
   },
   {
     q: "Where is the Academy?",
@@ -72,8 +78,7 @@ export default function AcademyPage() {
     <>
       <PageHero
         title="Learn a tech skill you can work with."
-        image="/images/academy/life/gallery-4.webp"
-        alt="A Digitanotion Academy class lined up together after a training session"
+        photo={photos.listening}
         actions={
           <>
             <a href={REGISTER_URL} className={primary}>
@@ -147,16 +152,20 @@ export default function AcademyPage() {
         <Steps items={journey} />
       </Section>
 
-      <section aria-label="Life at the Academy" className="bg-white pb-16 lg:pb-24">
+      <Section tone="mist">
+        <Capstone />
+      </Section>
+
+      <section aria-label="Life at the Academy" className="bg-white pt-16 lg:pt-24">
         <ul className="reveal mx-auto grid max-w-7xl auto-rows-[11rem] grid-cols-2 gap-4 px-5 md:auto-rows-[16rem] md:grid-cols-4 lg:px-10">
-          {photos.map((p) => (
+          {gallery.map((p) => (
             <li key={p.src} className={`relative overflow-hidden rounded-3xl bg-mist ${p.span || ""}`}>
               <Image
-                src={`/images/academy/life/${p.src}.webp`}
+                src={p.src}
                 alt={p.alt}
                 fill
                 sizes="(min-width: 768px) 25vw, 50vw"
-                className="object-cover"
+                className={`object-cover ${p.position || ""}`}
               />
             </li>
           ))}

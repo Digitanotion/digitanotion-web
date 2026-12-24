@@ -1,6 +1,7 @@
 import { FiCheck } from "react-icons/fi";
 import { contact } from "@/modules/home/site";
 import { Closing, PageHero, Photo, Section, TextLink, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const book = (name) =>
   `https://wa.me/2348073735836?text=${encodeURIComponent(`Hello Digitanotion, I'd like to book the ${name}.`)}`;
@@ -19,8 +20,7 @@ export default function WorkspacePage() {
     <>
       <PageHero
         title="A quiet place to work in Awka."
-        image="/images/academy/life/gallery-1.webp"
-        alt="The Digitanotion training room in Awka"
+        photo={photos.desk}
         actions={
           <>
             <a href="#spaces" className={primary}>
@@ -66,7 +66,7 @@ export default function WorkspacePage() {
       </Section>
       <Section title="Where to find us">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Photo src="/images/academy/life/gallery-8.webp" alt="People working on laptops in the training room" className="reveal aspect-[4/3]" />
+          <Photo photo={photos.laptops} className="reveal aspect-[4/3]" />
           <div className="text-lg leading-relaxed text-ink/75">
             <address className="not-italic">
               {contact.street}, opposite East-End Hotel, {contact.city}, {contact.state}

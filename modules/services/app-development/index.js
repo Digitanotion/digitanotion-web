@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Projects from "@/modules/site/Projects";
 import { Closing, Faq, PageHero, RuledGrid, Section, ServiceSchema, Steps, TextLink, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const kinds = [
   { title: "Websites", text: "Company sites and online stores that load fast, work on every phone and can be found on Google." },
@@ -33,6 +34,7 @@ export default function AppDevelopmentPage() {
       <ServiceSchema name="Website and app development" description="Custom websites, web apps and mobile apps, designed, built and supported by Digitanotion." path="/services/app-development" />
       <PageHero
         title="Websites and apps your customers will enjoy using."
+        photo={photos.atWork}
         crumb={{ href: "/services", label: "All services" }}
         actions={
           <>

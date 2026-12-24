@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { REGISTER_URL } from "@/modules/home/site";
-import { Closing, Faq, PageHero, Section, TextLink, primary } from "@/modules/site/ui";
+import { Closing, Faq, PageHero, Section, TextLink, primary, wrap } from "@/modules/site/ui";
+import Capstone from "../Capstone";
+import { allCourses } from "../courses";
 import StepPicker from "./step-picker";
 
 /**
@@ -28,6 +30,7 @@ export default function CoursePage({ data }) {
     <>
       <PageHero
         title={hero.title}
+        photo={allCourses.find((c) => c.name === hero.title)?.photo}
         crumb={{ href: "/academy", label: "All courses" }}
         actions={
           <>
@@ -106,6 +109,12 @@ export default function CoursePage({ data }) {
           </ol>
         )}
       </Section>
+
+      <section className="bg-white pb-16 lg:pb-24">
+        <div className={wrap}>
+          <Capstone />
+        </div>
+      </section>
 
       <Section tone="mist" title="Before you join">
         <dl className="reveal grid gap-10 md:grid-cols-3">

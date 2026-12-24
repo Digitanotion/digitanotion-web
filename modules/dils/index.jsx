@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Closing, Faq, PageHero, RuledGrid, Section, ServiceSchema, Steps, TextLink, primary } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const subjects = [
   { title: "Web development", text: "Students build real pages and games, moving from blocks to HTML, CSS and JavaScript as they grow." },
@@ -33,8 +34,7 @@ export default function DILSPage() {
       <ServiceSchema name="Digitanotion Innovation Labs for Schools (DILS)" description="Web development, artificial intelligence and cybersecurity lessons taught inside schools." path="/dils" />
       <PageHero
         title="An innovation lab inside your school."
-        image="/images/academy/life/gallery-7.webp"
-        alt="Students gathered around a laptop, learning together"
+        photo={photos.schoolTeam}
         actions={
           <>
             <Link href="/dils/get-in-touch" className={primary}>

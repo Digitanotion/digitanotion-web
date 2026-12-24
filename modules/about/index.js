@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { principles } from "@/modules/home/home-data";
 import { Closing, LinkList, PageHero, Photo, RuledGrid, Section, TextLink, h2 } from "@/modules/site/ui";
+import { photos } from "@/modules/site/photos";
 
 const story = [
   {
@@ -96,8 +97,7 @@ export default function AboutPage() {
       <Section title="What we do today">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Photo
-            src="/images/home/tech6.webp"
-            alt="Tech6Project participants in Digitanotion shirts during a group session"
+            photo={photos.laptops}
             className="reveal aspect-[4/3] lg:aspect-auto"
           />
           <LinkList items={work} />
