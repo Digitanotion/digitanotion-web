@@ -18,6 +18,7 @@ export default function Header() {
   const headerRef = useRef(null);
   const triggerRef = useRef(null);
   const closeTimer = useRef(null);
+  const hoveredAt = useRef(0);
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -46,19 +47,29 @@ export default function Header() {
     };
   }, [open, close]);
 
+  // Hovering opens the menu on wide screens only. On phone widths it is tap to
+  // open and tap to close, whatever the browser calls the pointer.
+  const hovers = (e) =>
+    e.pointerType === "mouse" && window.matchMedia("(min-width: 768px)").matches;
+
   const onEnter = (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (!hovers(e)) return;
     clearTimeout(closeTimer.current);
+    if (!open) hoveredAt.current = Date.now();
     setOpen(true);
   };
   const onLeave = (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (!hovers(e)) return;
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(close, 220);
   };
-  // A mouse has already opened the menu by hovering, so its click keeps it open.
-  const onTrigger = (e) =>
-    setOpen((v) => (e.nativeEvent.pointerType === "mouse" ? true : !v));
+  const onTrigger = () => {
+    clearTimeout(closeTimer.current);
+    // People often click as they arrive. That click must not shut the menu
+    // their hover has only just opened.
+    if (open && Date.now() - hoveredAt.current < 600) return;
+    setOpen(!open);
+  };
 
   // Leaving the menu with the Tab key closes it.
   const onBlur = (e) => {
