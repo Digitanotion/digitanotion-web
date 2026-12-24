@@ -127,7 +127,7 @@ export const clientTerms = {
     ] },
     { title: "If we are late", body: [
       "If a delay is our fault, we will tell you why and give you a new date, and you will not pay extra for the added time.",
-      "If a phase is more than 30 days late because of us, you may cancel it. We will hand over what is finished and refund what you paid for the part we did not deliver.",
+      "If a phase is more than 30 days late because of us, you may cancel it. We will hand over what is finished.",
     ] },
     { title: "What we need from you", body: [
       [
@@ -312,7 +312,7 @@ export const academyTerms = {
       "We may record online classes so students can review them. We ask for your consent before using a photo or video that identifies you in our publicity, and you can say no.",
     ] },
     { title: "Removing a student", body: [
-      "We may remove a student who seriously or repeatedly breaks these terms. We will hear their side first unless someone's safety is at risk. Fees are not refunded for steps that have started.",
+      "We may remove a student who seriously or repeatedly breaks these terms. We will hear their side first unless someone's safety is at risk. Fees are not refunded once your class has started.",
     ] },
     { title: "Our responsibility", body: [
       "We will teach with reasonable skill and care. Our total responsibility to you is limited to the fees you paid for the course. This does not reduce any right the law gives you as a consumer, or our responsibility for harm the law does not allow us to exclude.",
@@ -332,8 +332,7 @@ export const refunds = {
     { title: "Academy courses", body: [
       [
         "Before your class starts: you can get a refund of what you paid for it.",
-        "After your class starts: the fee for that course or step is not refundable.",
-        "Steps you have paid for that have not started can be refunded. If you paid the full-course price, we first take off the normal price of the steps you have begun.",
+        "After your class starts: there is no refund, including for later steps you have already paid for.",
         "If we cancel a course before it starts, you can choose a full refund or another date.",
       ],
       "If illness or an emergency stops you from continuing, talk to us. We may be able to move you to a later class.",
