@@ -51,18 +51,8 @@ export const edgrid = {
   ],
 };
 
+// Most downloaded first (Google Play, December 2026).
 export const clientProducts = [
-  {
-    name: "QrKloud",
-    kind: "Smart QR codes",
-    summary:
-      "Create, share and track QR codes for business: dynamic links, digital business cards, forms, events and product verification.",
-    meta: "New on Google Play",
-    logo: "/images/products/qrkloud-logo.webp",
-    url: "https://play.google.com/store/apps/details?id=io.qrkloud.app",
-    category: "BusinessApplication",
-    os: "Android",
-  },
   {
     name: "Moonlight",
     kind: "Livestream app",
@@ -84,6 +74,17 @@ export const clientProducts = [
     url: "https://play.google.com/store/apps/details?id=com.eagle.social",
     site: "https://eaglelegacyservices.com",
     category: "SocialNetworkingApplication",
+    os: "Android",
+  },
+  {
+    name: "QrKloud",
+    kind: "Smart QR codes",
+    summary:
+      "Create, share and track QR codes for business: dynamic links, digital business cards, forms, events and product verification.",
+    meta: "New on Google Play",
+    logo: "/images/products/qrkloud-logo.webp",
+    url: "https://play.google.com/store/apps/details?id=io.qrkloud.app",
+    category: "BusinessApplication",
     os: "Android",
   },
   {

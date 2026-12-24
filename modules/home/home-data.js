@@ -122,7 +122,7 @@ export const faqs = [
   },
   {
     q: "What other products has Digitanotion built?",
-    a: "For clients, we have built QrKloud, a smart QR code app on Google Play; Moonlight, a livestream app with over 100,000 downloads; Eagle, a social app where followers support creators with gifts; and Gaijinmall, an online marketplace in Japan.",
+    a: "For clients, we have built Moonlight, a livestream app with over 100,000 downloads; Eagle, a social app where followers support creators with gifts; QrKloud, a smart QR code app on Google Play; and Gaijinmall, an online marketplace in Japan.",
   },
   {
     q: "Does Digitanotion offer internships?",

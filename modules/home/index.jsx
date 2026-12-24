@@ -59,6 +59,43 @@ function Handoff({ to, children, dark }) {
   );
 }
 
+const infrastructure = [
+  {
+    name: "Digital",
+    text: "The websites, apps and security that businesses and schools depend on every day.",
+  },
+  {
+    name: "People",
+    text: "The skills and opportunities people need to create, run and protect that technology.",
+  },
+];
+
+/** The company mantra, and what each half of it means. */
+function Mantra() {
+  return (
+    <section aria-labelledby="mantra-heading" className="bg-ink py-20 text-white lg:py-32">
+      <div className={wrap}>
+        <h2
+          id="mantra-heading"
+          className="reveal text-[11vw] md:text-[clamp(4rem,8.6vw,7rem)] font-semibold leading-[1.05] tracking-tight"
+        >
+          Building <span className="text-flame">Digital</span>
+          <br /> and <span className="text-flame">People</span>
+          <br /> Infrastructure.
+        </h2>
+        <dl className="reveal mt-14 grid gap-x-16 gap-y-10 md:grid-cols-2 lg:mt-24">
+          {infrastructure.map((i) => (
+            <div key={i.name} className="border-t border-white/25 pt-6">
+              <dt className="text-2xl font-semibold">{i.name}</dt>
+              <dd className="mt-3 max-w-md text-lg leading-relaxed text-white/75">{i.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 function Build() {
   return (
     <section id="build" aria-labelledby="build-heading" className="scroll-mt-32 bg-white py-16 lg:py-28">
@@ -452,6 +489,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Mantra />
       <ChapterNav />
       <Build />
       <Protect />
