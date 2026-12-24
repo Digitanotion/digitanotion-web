@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight, FiPlus } from "react-icons/fi";
-import { TextLink, button, focus, outline, primary, wrap } from "@/modules/site/ui";
+import { Photo, TextLink, button, focus, outline, primary, wrap } from "@/modules/site/ui";
 import Capstone from "@/modules/academy/Capstone";
 import { photos } from "@/modules/site/photos";
 import ChapterNav from "./ChapterNav";
@@ -65,10 +65,12 @@ const infrastructure = [
   {
     name: "Digital",
     text: "The websites, apps and security that businesses and schools depend on every day.",
+    photo: photos.atWork,
   },
   {
     name: "People",
     text: "The skills and opportunities people need to create, run and protect that technology.",
+    photo: photos.listening,
   },
 ];
 
@@ -87,8 +89,11 @@ function Mantra() {
         </h2>
         <dl className="reveal mt-14 grid gap-x-16 gap-y-10 md:grid-cols-2 lg:mt-24">
           {infrastructure.map((i) => (
-            <div key={i.name} className="border-t border-white/25 pt-6">
-              <dt className="text-2xl font-semibold">{i.name}</dt>
+            <div key={i.name}>
+              <dt className="text-2xl font-semibold">
+                <Photo photo={i.photo} className="mb-7 aspect-[3/2]" />
+                {i.name}
+              </dt>
               <dd className="mt-3 max-w-md text-lg leading-relaxed text-white/75">{i.text}</dd>
             </div>
           ))}
@@ -220,7 +225,15 @@ function Protect() {
           ))}
         </ol>
 
-        <div className="reveal mt-14 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+        <div className="reveal mt-16 grid gap-5 md:grid-cols-2">
+          <Photo photo={photos.staffTraining} className="aspect-[16/10]" />
+          <Photo photo={photos.staffGroup} className="aspect-[16/10]" />
+        </div>
+        <p className="reveal mt-6 max-w-prose text-lg leading-relaxed text-white/75">
+          We train staff too, because most attacks start with one person clicking the wrong link.
+        </p>
+
+        <div className="reveal mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
           <Link href="/services/cyber-security/contact" className={`${button} bg-white text-ink hover:bg-flame`}>
             Ask for a security check
           </Link>
@@ -322,11 +335,11 @@ function Community() {
         <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="reveal relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-auto lg:min-h-[30rem]">
             <Image
-              src={photos.school.src}
-              alt={photos.school.alt}
+              src={photos.assembly.src}
+              alt={photos.assembly.alt}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-bottom"
+              className="object-cover"
             />
           </div>
           <ul className="reveal border-t-2 border-ink">
@@ -347,6 +360,12 @@ function Community() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="reveal mt-5 grid gap-5 sm:grid-cols-3 lg:mt-8">
+          {[photos.listeningOutside, photos.schoolTalk, photos.talents].map((p) => (
+            <Photo key={p.src} photo={p} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[4/3]" />
+          ))}
         </div>
       </div>
     </section>

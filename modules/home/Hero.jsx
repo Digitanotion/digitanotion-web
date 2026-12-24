@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { FiPause, FiPlay } from "react-icons/fi";
+import { photos } from "@/modules/site/photos";
 import { outline, primary, wrap } from "@/modules/site/ui";
 
 // The Digitanotion mark, drawn from the logo's own proportions (422 x 512):
@@ -23,12 +25,22 @@ const dots = [
 ];
 const pct = (n, of) => `${((n / of) * 100).toFixed(3)}%`;
 
-const scenes = ["build", "protect", "train"];
+// What plays on the computer. `scene` is the part of the headline it lights up.
+const slides = [
+  { src: "/images/home/team.webp", alt: "The Digitanotion team wearing branded shirts", position: "object-top" },
+  { src: "/images/home/build.webp", alt: "Nursiscope, a website Digitanotion built for a client", scene: "build" },
+  { ...photos.atWork, scene: "build" },
+  { ...photos.staffTraining, scene: "protect" },
+  { ...photos.assembly, scene: "protect" },
+  { ...photos.instructor, scene: "protect" },
+  { ...photos.class, scene: "train" },
+  { ...photos.trainer, scene: "train" },
+  { ...photos.graduates, scene: "train" },
+  { ...photos.talents, scene: "train" },
+];
+const SLIDE_MS = 2800;
 
-function Mark({ scene }) {
-  const layer = (name) =>
-    `absolute inset-0 transition-opacity duration-500 ${scene === name ? "opacity-100" : "opacity-0"}`;
-
+function Mark({ slide, last, ready, playing, onToggle, onLoaded }) {
   return (
     <div className="hero-mark relative mx-auto aspect-[422/512] w-full max-w-[20rem] sm:max-w-sm lg:w-[min(38vw,calc((100svh-20rem)*0.824))] lg:min-w-[22rem] lg:max-w-[42rem]">
       {dots.map((d, i) => (
@@ -59,24 +71,45 @@ function Mark({ scene }) {
         style={{ left: 0, top: pct(146, H), width: pct(282, W), height: pct(212, H) }}
       >
         <div className="relative h-full overflow-hidden rounded-[3px]">
-          <Image
-            src="/images/home/team.webp"
-            alt="The Digitanotion team wearing branded shirts"
-            fill
-            priority
-            sizes="(min-width: 1024px) 440px, 260px"
-            className="object-cover object-top"
-          />
-          {/* Nursiscope, a website we built for a client */}
-          <div aria-hidden="true" className={layer("build")}>
-            <Image src="/images/home/build.webp" alt="" fill sizes="(min-width: 1024px) 440px, 260px" className="object-cover" />
-          </div>
-          <div aria-hidden="true" className={layer("protect")}>
-            <Image src="/images/academy/life/gallery-5.webp" alt="" fill sizes="(min-width: 1024px) 440px, 260px" className="object-cover" />
-          </div>
-          <div aria-hidden="true" className={layer("train")}>
-            <Image src="/images/life/class.webp" alt="" fill sizes="(min-width: 1024px) 440px, 260px" className="object-cover" />
-          </div>
+          {slides.map(
+            (p, i) =>
+              (i === 0 || ready) && (
+                <Image
+                  key={p.src}
+                  src={p.src}
+                  alt={p.alt}
+                  aria-hidden={i !== slide}
+                  fill
+                  priority={i === 0}
+                  loading={i === 0 ? undefined : "eager"}
+                  onLoad={() => onLoaded(i)}
+                  sizes="(min-width: 1024px) 440px, 260px"
+                  className={`object-cover ${p.position || ""} ${
+                    // The new photo fades in on top of the last one.
+                    i === slide
+                      ? "z-[2] transition-opacity duration-1000 ease-out motion-reduce:transition-none"
+                      : i === last
+                        ? "z-[1]"
+                        : "opacity-0"
+                  }`}
+                />
+              )
+          )}
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-label={playing ? "Pause the photos" : "Play the photos"}
+            className="group absolute inset-0 z-[3] cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-ink/80 text-white transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${
+                playing ? "opacity-0" : "opacity-100"
+              }`}
+            >
+              {playing ? <FiPause /> : <FiPlay />}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -92,19 +125,40 @@ function Mark({ scene }) {
 
 export default function Hero() {
   const section = useRef(null);
-  const timers = useRef([]);
-  const [scene, setScene] = useState(null);
+  const loaded = useRef(new Set([0]));
+  const [{ slide, last }, setShown] = useState({ slide: 0, last: 0 });
+  const [playing, setPlaying] = useState(true);
+  const [held, setHeld] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [ready, setReady] = useState(false);
+  const { scene } = slides[slide];
+  const setSlide = (next) => setShown((s) => ({ slide: next, last: s.slide }));
 
-  // Tell the story once (under five seconds), then rest on the team.
+  // The first photo loads with the page; the rest wait until it has settled.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timers.current = [...scenes, null].map((s, i) => setTimeout(() => setScene(s), 1500 + i * 1500));
-    return () => timers.current.forEach(clearTimeout);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+    const timer = setTimeout(() => setReady(true), 1200);
+    const observer = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    observer.observe(section.current);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
   }, []);
 
-  const choose = (s) => {
-    timers.current.forEach(clearTimeout);
-    setScene(s);
+  useEffect(() => {
+    if (!playing || held || !visible) return;
+    // On a slow connection, stay on this photo until the next one has arrived.
+    const next = (slide + 1) % slides.length;
+    const timer = setInterval(() => loaded.current.has(next) && setSlide(next), SLIDE_MS);
+    return () => clearInterval(timer);
+  }, [slide, playing, held, visible]);
+
+  // Pointing at part of the headline shows a photo of that work.
+  const show = (s) => {
+    setHeld(true);
+    const first = slides.findIndex((p, i) => p.scene === s && loaded.current.has(i));
+    if (scene !== s && first > 0) setSlide(first);
   };
 
   const drift = (e) => {
@@ -116,7 +170,8 @@ export default function Hero() {
 
   const phrase = (s, text, restRed) => (
     <span
-      onMouseEnter={() => choose(s)}
+      onMouseEnter={() => show(s)}
+      onMouseLeave={() => setHeld(false)}
       className={`transition-colors duration-500 ${scene === s || (!scene && restRed) ? "text-primary" : ""}`}
     >
       {text}
@@ -128,7 +183,6 @@ export default function Hero() {
       ref={section}
       aria-labelledby="hero-heading"
       onPointerMove={drift}
-      onMouseLeave={() => choose(null)}
       className="relative overflow-hidden bg-white"
     >
       <div className={`${wrap} relative grid items-center gap-14 py-20 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:gap-8 lg:py-32`}>
@@ -160,7 +214,14 @@ export default function Hero() {
             aria-hidden="true"
             className="absolute left-1/2 top-1/2 hidden aspect-square w-[62rem] -translate-x-[38%] -translate-y-1/2 rounded-full bg-mist lg:block"
           />
-          <Mark scene={scene} />
+          <Mark
+            slide={slide}
+            last={last}
+            ready={ready}
+            playing={playing}
+            onToggle={() => setPlaying((v) => !v)}
+            onLoaded={(i) => loaded.current.add(i)}
+          />
         </div>
       </div>
     </section>

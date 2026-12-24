@@ -1,6 +1,7 @@
 // Real photos of our people and classes, each described once and reused.
 // `position` keeps faces in view when a photo is cropped to fit.
 const life = "/images/life";
+const community = "/images/community";
 const academy = "/images/academy/life";
 
 export const photos = {
@@ -23,4 +24,14 @@ export const photos = {
   group: { src: `${academy}/gallery-2.webp`, alt: "Students working on laptops together in a Digitanotion Academy class" },
   sharing: { src: `${academy}/gallery-7.webp`, alt: "Students gathered around a laptop, learning from each other" },
   talking: { src: `${academy}/gallery-8.webp`, alt: "Students talking through a question at their laptops" },
+  assembly: { src: `${community}/school-assembly.webp`, alt: "Hundreds of secondary school students seated outdoors for a CySAP Africa cyber hygiene talk" },
+  schoolTalk: { src: `${community}/school-speaker.webp`, alt: "A speaker teaching online safety to a large group of students at a school assembly" },
+  classroomVisit: { src: `${community}/school-classroom.webp`, alt: "Digitanotion volunteers walking between desks in a packed classroom" },
+  listeningOutside: { src: `${community}/school-listening.webp`, alt: "Students listening to a CySAP Africa speaker outside their classrooms" },
+  schoolHall: { src: `${community}/school-hall.webp`, alt: "Students in house colours listening to a cyber safety talk in their school hall" },
+  staffTraining: { src: `${community}/staff-training.webp`, alt: "A Digitanotion trainer leading a cyber awareness session in a computer hall" },
+  staffGroup: { src: `${community}/staff-group.webp`, alt: "Staff and the Digitanotion team outside the ICT unit at Nnamdi Azikiwe University" },
+  schoolStaff: { src: `${community}/school-staff.webp`, alt: "The Digitanotion team with school staff after a visit", position: "object-top" },
+  talents: { src: `${community}/talents.webp`, alt: "Young tech talents gathered around a table at a community meet-up" },
+  volunteers: { src: `${community}/volunteers.webp`, alt: "Community volunteers laughing together outside after an event" },
 };
