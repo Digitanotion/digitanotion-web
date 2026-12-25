@@ -257,27 +257,14 @@ video::-webkit-media-controls-panel {
 }
 
 
-/* Christmas on the homepage. Without motion: no falling flowers, and both
-   greetings shown together. */
-.festive-flowers {
-  display: none;
-}
-
+/* Christmas on the homepage. Without motion, both greetings show together. */
 .festive-greetings {
   gap: 1.25rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .festive-flowers {
-    display: block;
-  }
-
-  .festive-fall {
-    animation: festive-fall var(--fall) linear var(--delay) both;
-  }
-
-  .festive-sway {
-    animation: festive-sway 2.4s ease-in-out var(--delay) infinite alternate;
+  .festive-light {
+    animation: festive-light 0.9s ease-in-out infinite alternate;
   }
 
   /* Both greetings share one place and take turns. */
@@ -296,28 +283,9 @@ video::-webkit-media-controls-panel {
   }
 }
 
-@keyframes festive-fall {
-  from {
-    transform: translateY(-15vh) rotate(0);
-  }
-
-  99.9% {
-    visibility: visible;
-  }
-
+@keyframes festive-light {
   to {
-    transform: translateY(110vh) rotate(var(--turn));
-    visibility: hidden;
-  }
-}
-
-@keyframes festive-sway {
-  from {
-    transform: translateX(calc(var(--sway) * -1));
-  }
-
-  to {
-    transform: translateX(var(--sway));
+    opacity: 0.35;
   }
 }
 
