@@ -1,5 +1,6 @@
 import HomePage from "@/modules/home";
 import Festive from "@/modules/home/Festive";
+import { seasonFor } from "@/modules/home/season";
 import { productsJsonLd } from "@/modules/home/products-data";
 import { faqs } from "@/modules/home/home-data";
 import { ORG_ID, SITE_URL } from "@/modules/home/site";
@@ -75,24 +76,12 @@ const homepageSchema = {
 // Rebuilt hourly so the greetings come and go on their own dates.
 export const revalidate = 3600;
 
-/** 20 December to 6 January, Nigerian time, every year. */
-function isFestive() {
-  const [month, day] = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Africa/Lagos",
-    month: "numeric",
-    day: "numeric",
-  })
-    .format(new Date())
-    .split("/")
-    .map(Number);
-  return (month === 12 && day >= 20) || (month === 1 && day <= 6);
-}
-
 export default function Home() {
+  const season = seasonFor(new Date());
   return (
     <>
       <StructuredData data={homepageSchema} />
-      {isFestive() && <Festive />}
+      {season && <Festive {...season} />}
       <HomePage />
     </>
   );

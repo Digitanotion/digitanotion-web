@@ -4,11 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { FiX } from "react-icons/fi";
 import { focus, wrap } from "@/modules/site/ui";
 
-const greetings = [
-  { title: "Merry Christmas to all our clients.", text: "Thank you for trusting us this far." },
-  { title: "Happy and prosperous New Year.", text: "May it be good to you, your family and your business." },
-];
-
 const colours = ["#e11802", "#ff8400", "#ffc83d", "#12a150", "#1e88e5", "#ec4899", "#8b5cf6", "#14b8a6"];
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const between = (a, b) => a + Math.random() * (b - a);
@@ -182,34 +177,65 @@ function Tree({ className = "" }) {
   );
 }
 
-/** Christmas and New Year greetings, with a splash of ribbons as people arrive. */
-export default function Festive() {
+/** A wrapped box with a lid, a ribbon and a bow. */
+function Gift({ x, y, w, h, box, lid, ribbon }) {
+  const mid = x + w / 2;
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx="3" fill={box} />
+      <rect x={mid - 6} y={y} width="12" height={h} fill={ribbon} />
+      <rect x={x - 5} y={y - 14} width={w + 10} height="18" rx="3" fill={lid} />
+      <rect x={mid - 6} y={y - 14} width="12" height="18" fill={ribbon} />
+      <g fill={ribbon}>
+        <path d={`M${mid} ${y - 14}c-8-20-30-26-31-13-1 11 17 14 31 13Z`} />
+        <path d={`M${mid} ${y - 14}c8-20 30-26 31-13 1 11-17 14-31 13Z`} />
+        <circle cx={mid} cy={y - 16} r="6" />
+      </g>
+    </g>
+  );
+}
+
+function Gifts({ className = "" }) {
+  return (
+    <svg viewBox="0 0 190 200" aria-hidden="true" className={className}>
+      <Gift x={54} y={58} w={78} h={70} box="#12a150" lid="#0e8142" ribbon="#ffc83d" />
+      <Gift x={14} y={136} w={74} h={60} box="#1e88e5" lid="#1565c0" ribbon="#ffffff" />
+      <Gift x={104} y={130} w={72} h={66} box="#ffc83d" lid="#ffb300" ribbon="#8b5cf6" />
+    </svg>
+  );
+}
+
+const pictures = { tree: Tree, gifts: Gifts };
+
+/** Holiday greetings, with a splash of ribbons as people arrive. */
+export default function Festive({ art, greetings }) {
   const [open, setOpen] = useState(true);
   if (!open) return null;
+  const Picture = pictures[art];
 
   return (
     <>
       <Splash />
       <section aria-label="Season's greetings" className="relative bg-primary text-white">
-        <div className={`${wrap} flex flex-col items-center gap-4 py-6 md:flex-row md:justify-between md:gap-8`}>
-          <Tree className="h-36 shrink-0 md:h-52" />
-          <div className="festive-greetings grid text-center">
+        <div className={`${wrap} flex items-center gap-4 py-3 md:justify-center md:gap-10`}>
+          <Picture className="h-14 shrink-0 md:h-16" />
+          <div className="festive-greetings grid pr-8 md:pr-0 md:text-center">
             {greetings.map((g) => (
               <p key={g.title} className="festive-greeting">
-                <span className="block text-2xl font-semibold leading-tight tracking-tight text-balance md:text-4xl lg:text-5xl">
+                <span className="block font-semibold leading-tight tracking-tight md:text-2xl">
                   {g.title}
                 </span>
-                <span className="mt-2 block text-balance md:mt-4 md:text-lg">{g.text}</span>
+                <span className="mt-1 block text-sm leading-snug md:text-base">{g.text}</span>
               </p>
             ))}
           </div>
-          <Tree className="hidden h-52 shrink-0 md:block" />
+          <Picture className="hidden h-16 shrink-0 md:block" />
         </div>
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close the greeting"
-          className={`absolute right-2 top-2 grid h-10 w-10 place-items-center rounded-full text-xl transition-colors hover:bg-white hover:text-primary ${focus}`}
+          className={`absolute right-2 top-1/2 grid -translate-y-1/2 h-10 w-10 place-items-center rounded-full text-xl transition-colors hover:bg-white hover:text-primary ${focus}`}
         >
           <FiX aria-hidden="true" />
         </button>

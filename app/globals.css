@@ -257,7 +257,7 @@ video::-webkit-media-controls-panel {
 }
 
 
-/* Christmas on the homepage. Without motion, both greetings show together. */
+/* Holiday greetings on the homepage. Without motion, both greetings show together. */
 .festive-greetings {
   gap: 1.25rem;
 }
